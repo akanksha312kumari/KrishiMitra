@@ -1,0 +1,72 @@
+{
+  "en": {
+    "app_title": "KrishiMitra Agricultural Assistant",
+    "app_subtitle": "Voice-Based Crop Advisory in Regional Languages",
+    "placeholder": "Ask KrishiMitra about crops, fertilizers, irrigation, pests, diseases...",
+    "send_btn": "Send",
+    "mic_btn": "Voice Input",
+    "listening": "Listening... Speak your question clearly",
+    "confidence_low": "I'm not completely certain about your query intent (Confidence: {score}%). Did you mean one of these topics?",
+    "fallback_unknown": "I could not confidently understand your question. Please select a topic below or rephrase your agricultural query:",
+    "intents": {
+      "crop_recommendation": "Crop Recommendation",
+      "irrigation_management": "Irrigation & Water Schedule",
+      "fertilizer_advisory": "Fertilizer & Soil Nutrition",
+      "pest_management": "Pest Control & IPM",
+      "disease_management": "Crop Disease Management",
+      "weather_general": "Weather & Seasonal Advisory"
+    },
+    "prompts": {
+      "select_soil": "To recommend the best crop, please select your soil type:",
+      "select_season": "Great! Now select your farming season:",
+      "select_irrigation_crop": "Which crop's watering schedule do you need?",
+      "select_fertilizer_crop": "Which crop do you need fertilizer advisory for?",
+      "select_pest_crop": "Which pest or crop infestation are you facing?",
+      "select_disease_crop": "Which crop disease symptoms are you observing?"
+    },
+    "options": {
+      "clay": "Clay Soil (কাদা মাটি)",
+      "sandy": "Sandy Soil (বেলে মাটি)",
+      "loamy": "Loamy Soil (দোআঁশ মাটি)",
+      "alluvial": "Alluvial Soil (পলি মাটি)",
+      "kharif": "Kharif (Monsoon / বর্ষাকাল)",
+      "rabi": "Rabi (Winter / শীতকাল)",
+      "zaid": "Zaid (Summer / গ্রীষ্মকাল)"
+    }
+  },
+  "bn": {
+    "app_title": "কৃষি মিত্র কৃষি সহায়তা",
+    "app_subtitle": "আঞ্চলিক ভাষায় ভয়েস ভিত্তিক ফসল পরামর্শ চ্যাটবট",
+    "placeholder": "ফসল, সার, সেচ, পোকা বা রোগ সম্পর্কিত আপনার প্রশ্ন লিখুন...",
+    "send_btn": "পাঠান",
+    "mic_btn": "কথা বলুন",
+    "listening": "শুনছি... আপনার প্রশ্নটি স্পষ্ট করে বলুন",
+    "confidence_low": "আমি আপনার প্রশ্নের বিষয় সম্পর্কে সম্পূর্ণ নিশ্চিত নই (আত্মবিশ্বাস: {score}%)। আপনি কি নিচের কোন বিষয়ে জানতে চান?",
+    "fallback_unknown": "আমি দুঃখিত, আপনার প্রশ্নটি পুরোপুরি বুঝতে পারিনি। অনুগ্রহ করে নিচের একটি বিষয় নির্বাচন করুন অথবা প্রশ্নটি আবার বলুন:",
+    "intents": {
+      "crop_recommendation": "ফসল নির্বাচন ও পরামর্শ",
+      "irrigation_management": "সেচ ও জল ব্যবস্থাপনা",
+      "fertilizer_advisory": "সার ও মাটির পুষ্টি",
+      "pest_management": "পোকা দমন ও প্রতিকার",
+      "disease_management": "ফসলের রোগ ব্যবস্থাপনা",
+      "weather_general": "আবহাওয়া ও মরশুমী পরামর্শ"
+    },
+    "prompts": {
+      "select_soil": "সেরা ফসল বেছে নিতে আপনার জমির মাটি নির্বাচন করুন:",
+      "select_season": "ধন্যবাদ! এবার আপনার চাষের মরশুম নির্বাচন করুন:",
+      "select_irrigation_crop": "কোন ফসলের সেচ সূচী সম্পর্কে জানতে চান?",
+      "select_fertilizer_crop": "কোন ফসলের সার প্রয়োগের নিয়ম জানতে চান?",
+      "select_pest_crop": "আপনার ক্ষেতে কোন পোকার আক্রমণ ঘটেছে?",
+      "select_disease_crop": "আপনার ফসলে কী ধরনের রোগের লক্ষণ দেখতে পাচ্ছেন?"
+    },
+    "options": {
+      "clay": "কাদা মাটি (Clay)",
+      "sandy": "বেলে মাটি (Sandy)",
+      "loamy": "দোআঁশ মাটি (Loamy)",
+      "alluvial": "পলি মাটি (Alluvial)",
+      "kharif": "খরিফ (বর্ষাকাল)",
+      "rabi": "রবি (শীতকাল)",
+      "zaid": "জায়েদ (গ্রীষ্মকাল)"
+    }
+  }
+}

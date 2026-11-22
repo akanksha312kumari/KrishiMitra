@@ -1,0 +1,164 @@
+{
+  "crop_recommendation": {
+    "clay": {
+      "Kharif": {
+        "recommended_crops": ["Paddy (Rice)", "Jute", "Sugarcane"],
+        "details": "Clay soil holds water extremely well, making it ideal for water-intensive Kharif crops like Paddy Rice and Jute."
+      },
+      "Rabi": {
+        "recommended_crops": ["Wheat", "Gram (Chickpea)", "Mustard"],
+        "details": "Clay soil retains winter residual moisture well for Wheat and Gram cultivation."
+      },
+      "Zaid": {
+        "recommended_crops": ["Summer Paddy", "Moong Dal", "Sesame"],
+        "details": "Ensure proper irrigation schedule as dry clay soil can crack in extreme summer."
+      }
+    },
+    "sandy": {
+      "Kharif": {
+        "recommended_crops": ["Groundnut", "Maize (Corn)", "Pearl Millet (Bajra)"],
+        "details": "Sandy soil drains fast; ideal for root crops like Groundnut and drought-hardy millets."
+      },
+      "Rabi": {
+        "recommended_crops": ["Mustard", "Barley", "Potato (with heavy organic manure)"],
+        "details": "Mustard thrives in sandy loam soil with moderate irrigation."
+      },
+      "Zaid": {
+        "recommended_crops": ["Watermelon", "Muskmelon", "Cucumber"],
+        "details": "Cucurbits and melons perform exceptionally well in sandy riverbed soils during summer."
+      }
+    },
+    "loamy": {
+      "Kharif": {
+        "recommended_crops": ["Paddy (Rice)", "Maize", "Cotton", "Vegetables (Tomato, Brinjal)"],
+        "details": "Loamy soil is the most versatile soil with rich fertility and balanced aeration."
+      },
+      "Rabi": {
+        "recommended_crops": ["Wheat", "Potato", "Mustard", "Lentils", "Vegetables (Cabbage, Cauliflower)"],
+        "details": "Highly suitable for bumper wheat and potato production."
+      },
+      "Zaid": {
+        "recommended_crops": ["Cucumber", "Okra (Ladyfinger)", "Cowpea", "Sunflower"],
+        "details": "Provides continuous moisture retention for fast-growing summer vegetables."
+      }
+    },
+    "alluvial": {
+      "Kharif": {
+        "recommended_crops": ["Paddy (Rice)", "Jute", "Maize"],
+        "details": "Alluvial soil of river plains is highly fertile and rich in potash."
+      },
+      "Rabi": {
+        "recommended_crops": ["Wheat", "Mustard", "Potato", "Sugarcane"],
+        "details": "Excellent yield potential for winter cereals and tubers."
+      },
+      "Zaid": {
+        "recommended_crops": ["Pulse crops", "Sesame", "Summer Vegetables"],
+        "details": "Maintains good tilth for short-duration summer crops."
+      }
+    }
+  },
+  "irrigation_management": {
+    "Paddy": {
+      "schedule": "Keep 2-5 cm shallow standing water during tillering and panicle initiation. Drain water 10 days before harvesting.",
+      "critical_stages": "Tillering, Panicle Initiation, Flowering, Milk Stage.",
+      "advice": "Avoid over-flooding young seedlings. Drip irrigation or Alternate Wetting and Drying (AWD) saves 30% water."
+    },
+    "Wheat": {
+      "schedule": "Requires 4 to 6 irrigations at interval of 18-21 days depending on soil moisture.",
+      "critical_stages": "Crown Root Initiation (CRI) at 21 days after sowing, Tillering, Flowering, Grain filling.",
+      "advice": "CRI stage irrigation is mandatory; skipping CRI reduces yield up to 30%."
+    },
+    "Potato": {
+      "schedule": "First light irrigation at 7-10 days after planting, followed by weekly irrigation until tuber maturity.",
+      "critical_stages": "Sprouting, Tuber Initiation, Tuber Bulking.",
+      "advice": "Do not let water touch ridges directly to avoid tuber rot; maintain 2/3 furrow depth."
+    },
+    "Mustard": {
+      "schedule": "2 irrigations needed: 1st at 30-35 days after sowing (flowering stage), 2nd at 60-65 days (pod filling).",
+      "critical_stages": "Branching and Pod formation.",
+      "advice": "Avoid heavy flood irrigation during peak flowering to prevent lodging."
+    },
+    "General Vegetables": {
+      "schedule": "Irrigate every 4-6 days in summer and 8-10 days in winter.",
+      "critical_stages": "Flowering and Fruit setting.",
+      "advice": "Use drip irrigation to deliver water directly to root zone and prevent foliar fungal diseases."
+    }
+  },
+  "fertilizer_advisory": {
+    "Paddy": {
+      "NPK_ratio": "100:50:50 kg/hectare (or NPK 10:26:26 / Urea split doses)",
+      "application_timing": "Full P & K as basal dose before transplanting. Apply Urea in 3 split doses: Basal, Tillering, and Panicle Initiation.",
+      "organic_alternative": "Apply 10 tonnes FYM/vermicompost per hectare + Azospirillum biofertilizer."
+    },
+    "Wheat": {
+      "NPK_ratio": "120:60:40 kg/hectare",
+      "application_timing": "Apply full P, K, and 1/2 Nitrogen at sowing time. Apply remaining Nitrogen in 2 split top dressings after 1st & 2nd irrigation.",
+      "organic_alternative": "Incorporate green manure (Dhaincha) prior to sowing for high organic nitrogen."
+    },
+    "Potato": {
+      "NPK_ratio": "150:100:120 kg/hectare",
+      "application_timing": "High Potash requirement for tuber formation. Apply half Nitrogen and full P & K at planting; top dress balance Nitrogen during earthing up.",
+      "organic_alternative": "Apply 15-20 tonnes well-rotted FYM or 5 tonnes Vermicompost."
+    },
+    "Mustard": {
+      "NPK_ratio": "80:40:40 kg/hectare + 20 kg Sulphur",
+      "application_timing": "Sulphur is crucial for high oil content. Apply full P, K, Sulphur and 1/2 N at sowing.",
+      "organic_alternative": "Gypsum application @ 250 kg/ha acts as excellent Sulphur & Calcium source."
+    },
+    "Yellowing_Leaves_Remedy": {
+      "symptom": "Older leaves turning pale yellow starting from tips.",
+      "cause": "Nitrogen deficiency or root waterlogging.",
+      "solution": "Foliar spray of 1% Urea solution (10g Urea per 1 liter water) or apply 15 kg Urea per acre."
+    }
+  },
+  "pest_management": {
+    "Stem_Borer": {
+      "target_crops": ["Paddy (Rice)", "Maize"],
+      "symptoms": "Dead heart in young shoots or white panicles (empty grains) at flowering.",
+      "management": "1. Install Pheromone traps @ 5/acre.\n2. Spray Neem oil (1500 ppm) @ 5ml/liter.\n3. Chemical control if threshold exceeded: Cartap Hydrochloride 50% SP @ 2g/liter or Chlorantraniliprole 18.5% SC @ 0.3ml/liter."
+    },
+    "Aphids": {
+      "target_crops": ["Mustard", "Wheat", "Vegetables"],
+      "symptoms": "Tiny green/black insects sucking sap from leaves and flower buds, secretes honeydew.",
+      "management": "1. Install Yellow Sticky Traps @ 10-15/acre.\n2. Spray Neem seed kernel extract (5%) or Neem oil @ 5ml/L.\n3. Recommended treatment: Imidacloprid 17.8% SL @ 0.5ml/liter."
+    },
+    "Fruit_and_Shoot_Borer": {
+      "target_crops": ["Tomato", "Brinjal", "Chilli"],
+      "symptoms": "Bored holes in fruits, wilting shoot tips, larval frass.",
+      "management": "1. Clip infested twigs and destroy affected fruits.\n2. Spray Bacillus thuringiensis (Bt) @ 2g/L or Spinosad 45% SC @ 0.3ml/L."
+    },
+    "Whitefly": {
+      "target_crops": ["Cotton", "Tomato", "Chilli"],
+      "symptoms": "Small white flies under leaves, leaf curling, yellow vein mosaic virus transmission.",
+      "management": "1. Yellow sticky traps.\n2. Spray Neem oil @ 5ml/L + soap solution.\n3. Spray Acetamiprid 20% SP @ 0.2g/L."
+    }
+  },
+  "disease_management": {
+    "Paddy_Blast": {
+      "symptoms": "Spindle-shaped brown spots with grey center on leaves or node rot.",
+      "cause": "Fungal pathogen Magnaporthe oryzae.",
+      "management": "1. Avoid excessive Nitrogen fertilizer.\n2. Seed treatment with Tricyclazole 75% WP @ 2g/kg seed.\n3. Spray Tricyclazole 75% WP @ 0.6g/L or Isoprothiolane 40% EC @ 1.5ml/L."
+    },
+    "Potato_Late_Blight": {
+      "symptoms": "Water-soaked dark lesions on leaf tips turning black, white cottony mold under leaves in high humidity.",
+      "cause": "Fungal pathogen Phytophthora infestans.",
+      "management": "1. Preventive spray of Mancozeb 75% WP @ 2.5g/L before cloudy foggy weather.\n2. Curative spray: Metalaxyl 8% + Mancozeb 64% WP @ 2g/L."
+    },
+    "Chilli_Leaf_Curl": {
+      "symptoms": "Curling, puckering, and stunting of young leaves.",
+      "cause": "Viral disease transmitted by Whiteflies or Mites.",
+      "management": "1. Control vector whiteflies using yellow sticky traps.\n2. Spray Dimethoate 30% EC @ 1.7ml/L or Imidacloprid @ 0.5ml/L."
+    },
+    "Root_Rot": {
+      "symptoms": "Wilting, yellowing of foliage, dark soft decayed roots.",
+      "cause": "Fungal soil pathogen Rhizoctonia / Fusarium.",
+      "management": "1. Improve field drainage to prevent water stagnation.\n2. Soil drenching with Trichoderma viride @ 10g/L or Copper Oxychloride 50% WP @ 3g/L."
+    }
+  },
+  "weather_general": {
+    "rain_advisory": "Do not spray pesticides or fertilizers if rain is forecast within 6 hours. High rain washes away applied chemicals into runoff.",
+    "fog_frost_advisory": "Dense fog promotes fungal blight in potato & mustard aphids. Provide light evening irrigation to raise ground temperature against frost.",
+    "heatwave_advisory": "Extreme heat causes flower drop. Maintain light soil moisture, use straw mulching, and spray 1% Potassium Nitrate (13:0:45) to reduce heat stress.",
+    "storm_cyclone_advisory": "Harvest mature crops immediately before storm landfall. Clear field drainage channels to prevent waterlogging."
+  }
+}

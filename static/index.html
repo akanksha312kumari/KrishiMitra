@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KrishiMitra – Rule-Based Q&A Agricultural Advisory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tiro+Bangla&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Top Location & Regional Language Banner -->
+    <div class="location-banner" id="locationBanner">
+      <div class="location-info">
+        <span class="location-icon">📍</span>
+        <span id="locationText">Detecting Location...</span>
+      </div>
+      <div class="language-suggestion">
+        <span>Suggested Language:</span>
+        <strong id="suggestedLangBadge">বাংলা (Bengali)</strong>
+      </div>
+    </div>
+
+    <!-- Application Header -->
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="brand-icon">🌱</div>
+        <div>
+          <h1 id="appTitle">KrishiMitra (কৃষি মিত্র)</h1>
+          <p id="appSubtitle" class="brand-tagline">Rule-Based Q&A Decision Tree Advisory System</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <div class="lang-selector">
+          <label for="langSelect" id="langLabel">🌐 Language:</label>
+          <select id="langSelect" onchange="changeLanguage()">
+            <option value="en">English</option>
+            <option value="bn" selected>বাংলা (Bengali)</option>
+            <option value="hi">हिंदी (Hindi)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+          </select>
+        </div>
+        <button class="btn-secondary" id="btnStartOver" onclick="resetDecisionTree()" title="Start Over">🔄 Start Over</button>
+      </div>
+    </header>
+
+    <!-- Step Breadcrumb Tracker -->
+    <div class="progress-bar-container">
+      <div class="step-tracker" id="stepTracker">
+        <span class="step-item active" id="step1">1. Category</span> ➔
+        <span class="step-item" id="step2">2. Crop / Soil</span> ➔
+        <span class="step-item" id="step3">3. Symptom / Season</span> ➔
+        <span class="step-item" id="step4">4. Verified Advisory</span>
+      </div>
+    </div>
+
+    <!-- Main Q&A Viewport -->
+    <main class="qa-viewport">
+      <!-- Chat & Path History Log -->
+      <div id="pathHistory" class="path-history">
+        <!-- Render past Q&A selections -->
+      </div>
+
+      <!-- Active Question Card -->
+      <div id="activeQuestionCard" class="question-card">
+        <div class="question-header">
+          <span class="q-icon">❓</span>
+          <h2 id="questionText">Loading Question...</h2>
+          <button class="speak-btn" onclick="speakCurrentQuestion()" title="Listen Question">🔊 Listen</button>
+        </div>
+
+        <!-- Available Answer Option Cards Grid -->
+        <div id="optionsGrid" class="options-grid">
+          <!-- Dynamic Option Buttons/Cards Render Here -->
+        </div>
+      </div>
+
+      <!-- Final Advisory Card (Hidden by default) -->
+      <div id="advisoryCard" class="advisory-card" style="display: none;">
+        <div class="advisory-header">
+          <span class="advisory-badge" id="advisoryBadge">✅ Verified Agricultural Advisory (MongoDB)</span>
+          <button class="tts-listen-btn" id="ttsListenBtn" onclick="speakAdvisory()" title="Read Advisory Out Loud">
+            🔊 Listen Advisory (TTS)
+          </button>
+        </div>
+        <h2 id="advisoryTitle" class="advisory-title">Advisory Title</h2>
+        <div id="advisoryBody" class="advisory-body">
+          <!-- Advisory content dynamically populated -->
+        </div>
+        <div class="advisory-actions">
+          <button class="btn-primary" id="btnStartNewAdvisory" onclick="resetDecisionTree()">🌱 Start New Advisory Query</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Voice Input & Search Footer -->
+    <footer class="input-section">
+      <!-- Quick Voice Speech Suggestion Chips -->
+      <div class="quick-voice-container">
+        <span class="quick-voice-label">🎙️ Quick Voice:</span>
+        <div id="quickVoiceChips" class="quick-voice-chips">
+          <!-- Dynamic voice prompts for current node -->
+        </div>
+      </div>
+
+      <!-- Active Audio Recording Banner -->
+      <div id="recordingBanner" class="recording-banner" style="display: none;">
+        <div class="recording-live-indicator">
+          <span class="rec-dot"></span>
+          <span id="recordingTimer" class="recording-timer">00:00</span>
+          <span id="recordingText">Listening... Speak clearly</span>
+        </div>
+        <div class="audio-waves">
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+        </div>
+        <button class="stop-rec-btn" onclick="stopVoiceInput()">Done / Transcribe ➔</button>
+      </div>
+
+      <div class="input-container">
+        <!-- Voice Input Language Selector -->
+        <div class="voice-lang-picker">
+          <label for="voiceLangSelect" title="Voice Recognition Language">🎤 Voice:</label>
+          <select id="voiceLangSelect" onchange="changeVoiceLanguage()">
+            <option value="auto">Auto (Match UI)</option>
+            <option value="bn-IN" selected>বাংলা (bn-IN)</option>
+            <option value="bn-BD">বাংলা (bn-BD)</option>
+            <option value="en-IN">English (India)</option>
+            <option value="hi-IN">हिंदी (Hindi)</option>
+          </select>
+        </div>
+
+        <!-- Microphone Recording & STT Button -->
+        <button id="micBtn" class="mic-button" onclick="toggleVoiceInput()" title="Record voice input and transcribe">
+          <span class="mic-icon">🎙️</span>
+          <span class="mic-pulse"></span>
+        </button>
+
+        <!-- Input Text Box -->
+        <input type="text" id="userInput" placeholder="Speak or click an option above..."
+          onkeypress="handleKeyPress(event)" />
+
+        <!-- Submit Button -->
+        <button id="sendBtn" class="send-button" onclick="submitTextOption()">
+          <span id="sendBtnText">Select</span> ➔
+        </button>
+      </div>
+
+      <div id="voiceStatus" class="voice-status"></div>
+      <div id="translationTag" class="translation-tag" style="display: none;"></div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

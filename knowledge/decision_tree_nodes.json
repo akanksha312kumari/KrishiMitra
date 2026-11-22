@@ -1,0 +1,732 @@
+[
+  {
+    "nodeId": "start",
+    "category": "root",
+    "stepNumber": 1,
+    "question": {
+      "en": "🌱 Welcome to KrishiMitra! What agricultural help do you need today?",
+      "bn": "🌱 কৃষি মিত্র-তে স্বাগতম! আজ আপনার কী ধরণের কৃষি সহায়তা প্রয়োজন?",
+      "hi": "🌱 कृषि मित्र में आपका स्वागत है! आज आपको किस प्रकार की कृषि सहायता चाहिए?",
+      "mr": "🌱 कृषि मित्र मध्ये आपले स्वागत आहे! आज आपल्याला कोणत्या प्रकारची शेती मदत हवी आहे?",
+      "pa": "🌱 ਕ੍ਰਿਸ਼ੀ ਮਿੱਤਰ ਵਿੱਚ ਤੁਹਾਡਾ ਸੁਆਗਤ ਹੈ! ਅੱਜ ਤੁਹਾਨੂੰ ਕਿਸ ਤਰ੍ਹਾਂ ਦੀ ਖੇਤੀਬਾੜੀ ਮਦਦ ਚਾਹੀਦੀ ਹੈ?",
+      "ta": "🌱 கிருஷி மித்ராவிற்கு வரவேற்கிறோம்! இன்று உங்களுக்கு என்ன விவசாய உதவி தேவை?",
+      "te": "🌱 కృషి మిత్రాకు స్వాగతం! నేడు మీకు ఎలాంటి వ్యవసాయ సహాయం కావాలి?"
+    },
+    "options": [
+      {
+        "optionId": "opt_disease",
+        "text": {
+          "en": "🐛 Pest & Disease Remedy",
+          "bn": "🐛 পোকা ও রোগ দমন",
+          "hi": "🐛 कीट एवं रोग प्रबंधन",
+          "mr": "🐛 कीड आणि रोग नियंत्रण",
+          "pa": "🐛 ਕੀੜੇ ਅਤੇ ਬਿਮਾਰੀ ਦਾ ਇਲਾਜ",
+          "ta": "🐛 பூச்சி மற்றும் நோய் நிவர்த்தி",
+          "te": "🐛 పురుగులు మరియు తెగుళ్ల నివారణ"
+        },
+        "nextNode": "select_crop_disease",
+        "category": "disease_pest"
+      },
+      {
+        "optionId": "opt_crop_rec",
+        "text": {
+          "en": "🌱 Crop Recommendation",
+          "bn": "🌱 ফসল নির্বাচন পরামর্শ",
+          "hi": "🌱 फसल चयन सुझाव",
+          "mr": "🌱 पीक शिफारस",
+          "pa": "🌱 ਫਸਲ ਦੀ ਸਿਫਾਰਸ਼",
+          "ta": "🌱 பயிர் பரிந்துரை",
+          "te": "🌱 పంట సిఫార్సు"
+        },
+        "nextNode": "select_soil_type",
+        "category": "crop_recommendation"
+      },
+      {
+        "optionId": "opt_fertilizer",
+        "text": {
+          "en": "🧪 Fertilizer Guidance",
+          "bn": "🧪 সার প্রয়োগ নির্দেশিকা",
+          "hi": "🧪 उर्वरक सलाह",
+          "mr": "🧪 खत मार्गदर्शन",
+          "pa": "🧪 ਖਾਦ ਬਾਰੇ ਮਾਰਗਦਰਸ਼ਨ",
+          "ta": "🧪 உரம் வழிகாட்டுதல்",
+          "te": "🧪 ఎరువుల మార్గదర్శకత్వం"
+        },
+        "nextNode": "select_crop_fertilizer",
+        "category": "fertilizer"
+      },
+      {
+        "optionId": "opt_irrigation",
+        "text": {
+          "en": "💧 Irrigation Schedule",
+          "bn": "💧 সেচ সূচী ও তথ্য",
+          "hi": "💧 सिंचाई अनुसूची",
+          "mr": "💧 सिंचन वेळापत्रक",
+          "pa": "💧 ਸਿੰਚਾਈ ਸ਼ਡਿਊਲ",
+          "ta": "💧 பாசன அட்டவணை",
+          "te": "💧 నీటిపారుదల సమయపట్టిక"
+        },
+        "nextNode": "select_crop_irrigation",
+        "category": "irrigation"
+      },
+      {
+        "optionId": "opt_weather",
+        "text": {
+          "en": "🌦️ Weather Advisory",
+          "bn": "🌦️ আবহাওয়া সতর্কবার্তা",
+          "hi": "🌦️ मौसम सलाह",
+          "mr": "🌦️ हवामान सल्ला",
+          "pa": "🌦️ ਮੌਸਮ ਬਾਰੇ ਸਲਾਹ",
+          "ta": "🌦️ வானிலை ஆலோசனை",
+          "te": "🌦️ వాతావరణ హెచ్చరిక"
+        },
+        "nextNode": "select_weather_condition",
+        "category": "weather"
+      }
+    ]
+  },
+  {
+    "nodeId": "select_crop_disease",
+    "category": "disease_pest",
+    "stepNumber": 2,
+    "question": {
+      "en": "Which crop are you growing?",
+      "bn": "আপনি কোন ফসলের চাষ করছেন?",
+      "hi": "आप किस फसल की खेती कर रहे हैं?",
+      "mr": "तुम्ही कोणते पीक घेत आहात?",
+      "pa": "ਤੁਸੀਂ ਕਿਹੜੀ ਫਸਲ ਉਗਾ ਰਹੇ ਹੋ?",
+      "ta": "நீங்கள் என்ன பயிர் சாகுபடி செய்கிறீர்கள்?",
+      "te": "మీరు ఏ పంటను పండిస్తున్నారు?"
+    },
+    "options": [
+      {
+        "optionId": "crop_paddy",
+        "text": { "en": "🌾 Paddy (Rice)", "bn": "🌾 ধান", "hi": "🌾 धान (चावल)", "mr": "🌾 भात", "pa": "🌾 ਝੋਨਾ", "ta": "🌾 நெல்", "te": "🌾 వరి" },
+        "nextNode": "select_symptom_paddy",
+        "filterKey": "cropKey",
+        "filterValue": "Paddy"
+      },
+      {
+        "optionId": "crop_wheat",
+        "text": { "en": "🌾 Wheat", "bn": "🌾 গম", "hi": "🌾 गेहूं", "mr": "🌾 गवत/गहू", "pa": "🌾 ਕਣਕ", "ta": "🌾 கோதுமை", "te": "🌾 గోధుమ" },
+        "nextNode": "select_symptom_wheat",
+        "filterKey": "cropKey",
+        "filterValue": "Wheat"
+      },
+      {
+        "optionId": "crop_potato",
+        "text": { "en": "🥔 Potato", "bn": "🥔 আলু", "hi": "🥔 आलू", "mr": "🥔 बटाटा", "pa": "🥔 ਆਲੂ", "ta": "🥔 உருளைக்கிழங்கு", "te": "🥔 బంగాళాదుంప" },
+        "nextNode": "select_symptom_potato",
+        "filterKey": "cropKey",
+        "filterValue": "Potato"
+      },
+      {
+        "optionId": "crop_mustard",
+        "text": { "en": "🟡 Mustard", "bn": "🟡 সরিষা", "hi": "🟡 सरसों", "mr": "🟡 मोहरी", "pa": "🟡 ਸਰ੍ਹੋਂ", "ta": "🟡 கடுகு", "te": "🟡 ఆవాలు" },
+        "nextNode": "select_symptom_mustard",
+        "filterKey": "cropKey",
+        "filterValue": "Mustard"
+      },
+      {
+        "optionId": "crop_vegetables",
+        "text": { "en": "🍅 Vegetables (Tomato/Brinjal/Chilli)", "bn": "🍅 সবজি (টমেটো/বেগুন/লঙ্কা)", "hi": "🍅 सब्जियां (टमाटर/बैंगन/मिर्च)", "mr": "🍅 भाज्या", "pa": "🍅 ਸਬਜ਼ੀਆਂ", "ta": "🍅 காய்கறிகள்", "te": "🍅 కూరగాయలు" },
+        "nextNode": "select_symptom_vegetables",
+        "filterKey": "cropKey",
+        "filterValue": "Vegetables"
+      }
+    ]
+  },
+  {
+    "nodeId": "select_symptom_paddy",
+    "category": "disease_pest",
+    "stepNumber": 3,
+    "question": {
+      "en": "What symptoms or problem are you observing in your Paddy crop?",
+      "bn": "আপনার ধান ফসলে কী লক্ষণ বা সমস্যা দেখতে পাচ্ছেন?",
+      "hi": "आपकी धान की फसल में क्या लक्षण या समस्या दिख रही है?",
+      "mr": "तुमच्या भात पिकावर काय लक्षणे दिसत आहेत?",
+      "pa": "ਤੁਹਾਡੇ ਝੋਨੇ ਦੀ ਫਸਲ ਵਿੱਚ ਕੀ ਲੱਛਣ ਦਿਖਾਈ ਦੇ ਰਹੇ ਹਨ?",
+      "ta": "உங்கள் நெல் பயிரில் என்ன அறிகுறிகளைக் காண்கிறீர்கள்?",
+      "te": "మీ వరి పంటలో ఎలాంటి లక్షణాలు కనిపిస్తున్నాయి?"
+    },
+    "options": [
+      {
+        "optionId": "sym_paddy_yellowing",
+        "text": { "en": "🍂 Yellowing Leaves from tip", "bn": "🍂 পাতা হলুদ হয়ে যাওয়া", "hi": "🍂 पत्तियों का पीला पड़ना", "mr": "🍂 पाने पिवळी पडणे", "pa": "🍂 ਪੱਤੇ ਪੀਲੇ ਪੈਣਾ", "ta": "🍂 இலைகள் மஞ்சளாதல்", "te": "🍂 ఆకులు పసుపు రంగులోకి మారడం" },
+        "nextNode": "advisory_paddy_yellowing",
+        "filterKey": "diseaseKey",
+        "filterValue": "Yellowing_Leaves_Remedy"
+      },
+      {
+        "optionId": "sym_paddy_blast",
+        "text": { "en": "🟤 Spindle Brown Spots (Blast)", "bn": "🟤 বাদামী দাগ (প্লাস্ট রোগ)", "hi": "🟤 पत्तियों पर भूरे धब्बे (ब्लास्ट)", "mr": "🟤 तांबडे ठिपके (ब्लास्ट)", "pa": "🟤 ਭੂਰੇ ਧੱਬੇ (ਬਲਾਸਟ)", "ta": "🟤 பழுப்பு புள்ளிகள் (பிளாஸ்ட்)", "te": "🟤 గోధుమ రంగు మచ్చలు (బ్లాస్ట్)" },
+        "nextNode": "advisory_paddy_blast",
+        "filterKey": "diseaseKey",
+        "filterValue": "Paddy_Blast"
+      },
+      {
+        "optionId": "sym_stem_borer",
+        "text": { "en": "🐛 Dead Heart / Empty White Panicles (Stem Borer)", "bn": "🐛 মাজরা পোকা (শুষ্ক শিষ / মরা ডগা)", "hi": "🐛 तना छेदक (सूखी बालियां / डेड हार्ट)", "mr": "🐛 खोड कीड (Stem Borer)", "pa": "🐛 ਤਣਾ छेदਕ (ਮਜ਼ਰਾ ਕੀੜਾ)", "ta": "🐛 தண்டு துளைப்பான்", "te": "🐛 కాండం తొలిచే పురుగు" },
+        "nextNode": "advisory_stem_borer",
+        "filterKey": "diseaseKey",
+        "filterValue": "Stem_Borer"
+      }
+    ]
+  },
+  {
+    "nodeId": "select_symptom_wheat",
+    "category": "disease_pest",
+    "stepNumber": 3,
+    "question": {
+      "en": "What symptoms are you observing on your Wheat crop?",
+      "bn": "আপনার গম ফসলে কী লক্ষণ দেখতে পাচ্ছেন?",
+      "hi": "आपकी गेहूं की फसल में क्या लक्षण दिख रहे हैं?",
+      "mr": "तुमच्या गव्हाच्या पिकावर काय लक्षणे दिसत आहेत?",
+      "pa": "ਤੁਹਾਡੀ ਕਣਕ ਦੀ ਫਸਲ ਵਿੱਚ ਕੀ ਲੱਛਣ ਹਨ?",
+      "ta": "உங்கள் கோதுமை பயிரில் என்ன அறிகுறிகள் உள்ளன?",
+      "te": "మీ గోధుమ పంటలో ఎలాంటి లక్షణాలు ఉన్నాయి?"
+    },
+    "options": [
+      {
+        "optionId": "sym_wheat_yellowing",
+        "text": { "en": "🍂 Pale Yellow Leaves", "bn": "🍂 ফ্যাকাশে হলুদ পাতা", "hi": "🍂 पत्तियों का पीला होना", "mr": "🍂 पिवळी पाने", "pa": "🍂 ਪੱਤੇ ਪੀਲੇ ਹੋਣਾ", "ta": "🍂 மஞ்சள் நிற இலைகள்", "te": "🍂 పసుపు ఆకులు" },
+        "nextNode": "advisory_wheat_yellowing",
+        "filterKey": "diseaseKey",
+        "filterValue": "Yellowing_Leaves_Remedy"
+      },
+      {
+        "optionId": "sym_aphids",
+        "text": { "en": "🐞 Tiny Green Insects / Aphids", "bn": "🐞 সবুজ জাব পোকা (Aphids)", "hi": "🐞 चेपा / माहू कीट (Aphids)", "mr": "🐞 मावा कीड (Aphids)", "pa": "🐞 ਤੇਲਾ / ਚੇਪਾ (Aphids)", "ta": "🐞 அசுவினி பூச்சி", "te": "🐞 పేనుబంక (Aphids)" },
+        "nextNode": "advisory_aphids",
+        "filterKey": "diseaseKey",
+        "filterValue": "Aphids"
+      },
+      {
+        "optionId": "sym_root_rot",
+        "text": { "en": "🪴 Root Rot & Wilting", "bn": "🪴 শিকড় পচা ও গাছ শুকিয়ে যাওয়া", "hi": "🪴 जड़ सड़न एवं पौधों का सूखना", "mr": "🪴 मूळ कुजणे", "pa": "🪴 ਜੜ੍ਹ ਗਲਣ ਦੀ ਬਿਮਾਰੀ", "ta": "🪴 வேர் அழுகல்", "te": "🪴 వేరు కుళ్లు తెగులు" },
+        "nextNode": "advisory_root_rot",
+        "filterKey": "diseaseKey",
+        "filterValue": "Root_Rot"
+      }
+    ]
+  },
+  {
+    "nodeId": "select_symptom_potato",
+    "category": "disease_pest",
+    "stepNumber": 3,
+    "question": {
+      "en": "What symptoms are present on your Potato plants?",
+      "bn": "আপনার আলু গাছে কী লক্ষণ দেখা যাচ্ছে?",
+      "hi": "आपके आलू के पौधों में क्या लक्षण दिख रहे हैं?",
+      "mr": "बटाट्याच्या रोपांवर काय लक्षणे आहेत?",
+      "pa": "ਆਲੂ ਦੇ ਪੌਦਿਆਂ ਵਿੱਚ ਕੀ ਲੱਛਣ ਹਨ?",
+      "ta": "உருளைக்கிழங்கு பயிரில் என்ன அறிகுறிகள்?", "te": "బంగాళాదుంప మొక్కలలో ఏ లక్షణాలు ఉన్నాయి?"
+    },
+    "options": [
+      {
+        "optionId": "sym_potato_blight",
+        "text": { "en": "🖤 Dark Water-Soaked Lesions / Late Blight", "bn": "🖤 কালো ধসা রোগ (Late Blight)", "hi": "🖤 पछेती झुलसा रोग (Late Blight)", "mr": "🖤 करपा रोग (Late Blight)", "pa": "🖤 ਪਛੇਤਾ ਝੁਲਸ ਰੋਗ", "ta": "🖤 பிளைட் நோய்", "te": "🖤 లేట్ బ్లైట్ తెగులు" },
+        "nextNode": "advisory_potato_blight",
+        "filterKey": "diseaseKey",
+        "filterValue": "Potato_Late_Blight"
+      },
+      {
+        "optionId": "sym_potato_yellowing",
+        "text": { "en": "🍂 Pale Yellow Leaves", "bn": "🍂 হলুদ পাতা", "hi": "🍂 पत्तियां पीली पड़ना", "mr": "🍂 पिवळी पाने", "pa": "🍂 ਪੱਤੇ ਪੀਲੇ ਪੈਣਾ", "ta": "🍂 மஞ்சள் இலைகள்", "te": "🍂 పసుపు ఆకులు" },
+        "nextNode": "advisory_potato_yellowing",
+        "filterKey": "diseaseKey",
+        "filterValue": "Yellowing_Leaves_Remedy"
+      }
+    ]
+  },
+  {
+    "nodeId": "select_symptom_mustard",
+    "category": "disease_pest",
+    "stepNumber": 3,
+    "question": {
+      "en": "What symptoms are present on your Mustard crop?",
+      "bn": "আপনার সরিষা ক্ষেতে কী সমস্যা দেখা যাচ্ছে?",
+      "hi": "आपकी सरसों की फसल में क्या समस्या है?",
+      "mr": "मोहरीच्या पिकावर काय समस्या आहे?",
+      "pa": "ਸਰ੍ਹੋਂ ਦੀ ਫਸਲ ਵਿੱਚ ਕੀ ਸਮੱਸਿਆ ਹੈ?",
+      "ta": "கடுகு பயிரில் என்ன பிரச்சினை?", "te": "ఆవాల పంటలో ఏ సమస్య ఉంది?"
+    },
+    "options": [
+      {
+        "optionId": "sym_mustard_aphids",
+        "text": { "en": "🐞 Green / Black Aphids sucking sap", "bn": "🐞 জাব পোকা (Aphids)", "hi": "🐞 माहू / चेपा कीट (Aphids)", "mr": "🐞 मावा कीड", "pa": "🐞 ਚੇਪਾ ਕੀੜਾ", "ta": "🐞 அசுவினி பூச்சி", "te": "🐞 పేనుబంక" },
+        "nextNode": "advisory_aphids",
+        "filterKey": "diseaseKey",
+        "filterValue": "Aphids"
+      },
+      {
+        "optionId": "sym_mustard_root_rot",
+        "text": { "en": "🪴 Root Rot & Stem Decay", "bn": "🪴 শিকড় পচা", "hi": "🪴 जड़ सड़न", "mr": "🪴 मूळ कुजणे", "pa": "🪴 ਜੜ੍ਹ ਗਲਣਾ", "ta": "🪴 வேர் அழுகல்", "te": "🪴 వేరు కుళ్లు" },
+        "nextNode": "advisory_root_rot",
+        "filterKey": "diseaseKey",
+        "filterValue": "Root_Rot"
+      }
+    ]
+  },
+  {
+    "nodeId": "select_symptom_vegetables",
+    "category": "disease_pest",
+    "stepNumber": 3,
+    "question": {
+      "en": "What symptoms are you observing on your Vegetable crops?",
+      "bn": "আপনার সবজি গাছে কী সমস্যা বা লক্ষণ দেখতে পাচ্ছেন?",
+      "hi": "आपकी सब्जी की फसल में क्या लक्षण दिख रहे हैं?",
+      "mr": "भाजीपाल्यावर काय लक्षणे आहेत?",
+      "pa": "ਸਬਜ਼ੀਆਂ ਵਿੱਚ ਕੀ ਲੱਛਣ ਹਨ?",
+      "ta": "காய்கறி பயிரில் என்ன அறிகுறிகள்?", "te": "కూరగాయల పంటల్లో ఏ లక్షణాలు ఉన్నాయి?"
+    },
+    "options": [
+      {
+        "optionId": "sym_fruit_borer",
+        "text": { "en": "🐛 Bored Holes in Fruit / Shoot Borer", "bn": "🐛 ফল ও ডগা ছিদ্রকারী পোকা", "hi": "🐛 फल एवं तना छेदक कीट", "mr": "🐛 फळ पोखरणारी अळी", "pa": "<ctrl42> ਫ਼ਲ ਛੇਦਕ ਕੀੜਾ", "ta": "🐛 காய் துளைப்பான்", "te": "🐛 కాయ తొలిచే పురుగు" },
+        "nextNode": "advisory_fruit_borer",
+        "filterKey": "diseaseKey",
+        "filterValue": "Fruit_and_Shoot_Borer"
+      },
+      {
+        "optionId": "sym_whitefly",
+        "text": { "en": "🪰 Small Whiteflies & Leaf Curl Virus", "bn": "🪰 সাদা মাছি ও পাতা কুকড়ে যাওয়া (Leaf Curl)", "hi": "🪰 सफेद मक्खी एवं लीफ कर्ल वायरल", "mr": "🪰 पांढरी माशी आणि पानांचा चुरडा", "pa": "🪰 ਚਿੱਟੀ ਮੱਖੀ", "ta": "🪰 வெள்ளை ஈ மற்றும் இலை சுருள்", "te": "🪰 తెల్ల దోమ మరియు ఆకు ముడుత" },
+        "nextNode": "advisory_whitefly",
+        "filterKey": "diseaseKey",
+        "filterValue": "Whitefly"
+      },
+      {
+        "optionId": "sym_veg_root_rot",
+        "text": { "en": "🪴 Root Rot & Wilting", "bn": "🪴 শিকড় পচা ও ঢলে পড়া", "hi": "🪴 जड़ सड़न एवं उकठा रोग", "mr": "🪴 मूळ कुजणे", "pa": "🪴 ਜੜ੍ਹ ਗਲਣਾ", "ta": "🪴 வேர் அழுகல்", "te": "🪴 వేరు కుళ్లు" },
+        "nextNode": "advisory_root_rot",
+        "filterKey": "diseaseKey",
+        "filterValue": "Root_Rot"
+      }
+    ]
+  },
+  {
+    "nodeId": "select_soil_type",
+    "category": "crop_recommendation",
+    "stepNumber": 2,
+    "question": {
+      "en": "What type of soil do you have in your agricultural land?",
+      "bn": "আপনার চাষের জমিতে কী ধরণের মাটি রয়েছে?",
+      "hi": "आपके खेत में किस प्रकार की मिट्टी है?",
+      "mr": "तुमच्या शेतात कोणत्या प्रकारची माती आहे?",
+      "pa": "ਤੁਹਾਡੇ ਖੇਤ ਵਿੱਚ ਕਿਸ ਤਰ੍ਹਾਂ ਦੀ ਮਿੱਟੀ ਹੈ?",
+      "ta": "உங்கள் விவசாய நிலத்தில் என்ன வகையான மண் உள்ளது?",
+      "te": "మీ వ్యవసాయ పొలంలో ఎలాంటి నేల ఉంది?"
+    },
+    "options": [
+      {
+        "optionId": "soil_clay",
+        "text": { "en": "🧱 Clay Soil (Holds water well)", "bn": "🧱 এটেল মাটি (জল ধারণ ক্ষমতা বেশি)", "hi": "🧱 चिकनी मिट्टी (पानी रोकने की क्षमता अधिक)", "mr": "🧱 चिकण माती", "pa": "🧱 ਚਿਕਣੀ ਮਿੱਟੀ", "ta": "🧱 களிமண்", "te": "🧱 బంకమన్ను నేల" },
+        "nextNode": "select_season_clay",
+        "filterKey": "soilType",
+        "filterValue": "clay"
+      },
+      {
+        "optionId": "soil_sandy",
+        "text": { "en": "🏖️ Sandy Soil (Fast draining)", "bn": "🏖️ বেলে মাটি (দ্রুত জল নিষ্কাশিত হয়)", "hi": "🏖️ बलुई मिट्टी (जल निकासी तेज)", "mr": "🏖️ वाळूमय माती", "pa": "🏖️ ਰੇਤਲੀ ਮਿੱਟੀ", "ta": "🏖️ மணல் மண்", "te": "🏖️ ఇసుక నేల" },
+        "nextNode": "select_season_sandy",
+        "filterKey": "soilType",
+        "filterValue": "sandy"
+      },
+      {
+        "optionId": "soil_loamy",
+        "text": { "en": "🏞️ Loamy Soil (Fertile, balanced)", "bn": "🏞️ দোআঁশ মাটি (উর্বর ও সুষম)", "hi": "🏞️ दोमट मिट्टी (उर्वरक एवं संतुलित)", "mr": "🏞️ दुमट माती", "pa": "🏞️ ਦੋਮਟ ਮਿੱਟੀ", "ta": "🏞️ வண்டல் மண்", "te": "🏞️ ఒండ్రు నేల" },
+        "nextNode": "select_season_loamy",
+        "filterKey": "soilType",
+        "filterValue": "loamy"
+      },
+      {
+        "optionId": "soil_alluvial",
+        "text": { "en": "🌊 Alluvial Soil (River plain silt)", "bn": "🌊 পলি মাটি (নদী অববাহিকার মাটি)", "hi": "🌊 जलोढ़ मिट्टी (नदी कछार की उपजाऊ मिट्टी)", "mr": "🌊 गाळाची माती", "pa": "🌊 ਜਲੋੜ ਮਿੱਟੀ", "ta": "🌊 ஆற்று வண்டல்", "te": "🌊 నది ఒండ్రు నేల" },
+        "nextNode": "select_season_alluvial",
+        "filterKey": "soilType",
+        "filterValue": "alluvial"
+      }
+    ]
+  },
+  {
+    "nodeId": "select_season_clay",
+    "category": "crop_recommendation",
+    "stepNumber": 3,
+    "question": {
+      "en": "Which cropping season are you planning for?",
+      "bn": "আপনি কোন চাষের মরসুমের জন্য পরিকল্পনা করছেন?",
+      "hi": "आप किस फसल मौसम के लिए योजना बना रहे हैं?",
+      "mr": "तुम्ही कोणत्या हंगामासाठी नियोजन करत आहात?",
+      "pa": "ਤੁਸੀਂ ਕਿਸ ਫਸਲੀ ਸੀਜ਼ਨ ਦੀ ਯੋਜਨਾ ਬਣਾ ਰਹੇ ਹੋ?",
+      "ta": "எந்த சாகுபடி பருவத்திற்கு திட்டமிடுகிறீர்கள்?", "te": "మీరు ఏ పంట కాలానికి ప్రణాళిక వేస్తున్నారు?"
+    },
+    "options": [
+      {
+        "optionId": "season_kharif",
+        "text": { "en": "🌧️ Kharif (Monsoon / Rainfed)", "bn": "🌧️ খরিফ মরসুম (বর্ষাকাল)", "hi": "🌧️ खरीफ (मानसून / वर्षा आधारित)", "mr": "🌧️ खरीप (पावसाळा)", "pa": "🌧️ ਖਰੀਫ (ਮਾਨਸੂਨ)", "ta": "🌧️ காரிஃப் (மழைக்காலம்)", "te": "🌧️ ఖరీఫ్ (వర్షాకాలం)" },
+        "nextNode": "advisory_crop_rec",
+        "filterKey": "season",
+        "filterValue": "Kharif"
+      },
+      {
+        "optionId": "season_rabi",
+        "text": { "en": "❄️ Rabi (Winter / Irrigated)", "bn": "❄️ রবি মরসুম (শীতকাল)", "hi": "❄️ रबी (शीतकाल / सिंचित)", "mr": "❄️ रब्बी (हिवाळा)", "pa": "❄️ ਰਬੀ (ਸਰਦੀਆਂ)", "ta": "❄️ ரபி (குளிர்காலம்)", "te": "❄️ రబీ (శీతాకాలం)" },
+        "nextNode": "advisory_crop_rec",
+        "filterKey": "season",
+        "filterValue": "Rabi"
+      },
+      {
+        "optionId": "season_zaid",
+        "text": { "en": "☀️ Zaid (Summer / Short duration)", "bn": "☀️ জায়েদ মরসুম (গ্রীষ্মকাল)", "hi": "☀️ जायद (ग्रीष्मकाल / अल्पकालिक)", "mr": "☀️ उन्हाळी पीक (Zaid)", "pa": "☀️ ਜ਼ਾਇਦ (ਗਰਮੀਆਂ)", "ta": "☀️ சாயித் (கோடைகாலம்)", "te": "☀️ జాయెద్ (వేసవి కాలం)" },
+        "nextNode": "advisory_crop_rec",
+        "filterKey": "season",
+        "filterValue": "Zaid"
+      }
+    ]
+  },
+  {
+    "nodeId": "select_season_sandy",
+    "category": "crop_recommendation",
+    "stepNumber": 3,
+    "question": {
+      "en": "Which cropping season are you planning for?",
+      "bn": "আপনি কোন মরসুমের চাষ করতে চান?",
+      "hi": "आप किस मौसम में खेती करना चाहते हैं?",
+      "mr": "तुम्ही कोणत्या हंगामासाठी नियोजन करत आहात?",
+      "pa": "ਤੁਸੀਂ ਕਿਸ ਸੀਜ਼ਨ ਦੀ ਯੋਜਨਾ ਬਣਾ ਰਹੇ ਹੋ?",
+      "ta": "எந்த சாகுபடி பருவம்?", "te": "ఏ పంట కాలం?"
+    },
+    "options": [
+      {
+        "optionId": "season_sandy_kharif",
+        "text": { "en": "🌧️ Kharif (Monsoon)", "bn": "🌧️ খরিফ (বর্ষা)", "hi": "🌧️ खरीफ (मानसून)", "mr": "🌧️ खरीप", "pa": "🌧️ ਖਰੀਫ", "ta": "🌧️ காரிஃப்", "te": "🌧️ ఖరీఫ్" },
+        "nextNode": "advisory_crop_rec",
+        "filterKey": "season",
+        "filterValue": "Kharif"
+      },
+      {
+        "optionId": "season_sandy_rabi",
+        "text": { "en": "❄️ Rabi (Winter)", "bn": "❄️ রবি (শীত)", "hi": "❄️ रबी (सर्दियां)", "mr": "❄️ रब्बी", "pa": "❄️ ਰਬੀ", "ta": "❄️ ரபி", "te": "❄️ రబీ" },
+        "nextNode": "advisory_crop_rec",
+        "filterKey": "season",
+        "filterValue": "Rabi"
+      },
+      {
+        "optionId": "season_sandy_zaid",
+        "text": { "en": "☀️ Zaid (Summer Melons/Cucumbers)", "bn": "☀️ জায়েদ (গ্রীষ্মকালীন তরমুজ/শশা)", "hi": "☀️ जायद (गर्मी के फल/सब्जियां)", "mr": "☀️ उन्हाळी", "pa": "☀️ ਜ਼ਾਇਦ", "ta": "☀️ சாயித்", "te": "☀️ జాయెద్" },
+        "nextNode": "advisory_crop_rec",
+        "filterKey": "season",
+        "filterValue": "Zaid"
+      }
+    ]
+  },
+  {
+    "nodeId": "select_season_loamy",
+    "category": "crop_recommendation",
+    "stepNumber": 3,
+    "question": {
+      "en": "Which cropping season are you planning for?",
+      "bn": "আপনি কোন চাষের মরসুম নির্বাচন করতে চান?",
+      "hi": "आप किस फसल मौसम का चयन करना चाहते हैं?",
+      "mr": "कोणता हंगाम?", "pa": "ਕਿਹੜਾ ਸੀਜ਼ਨ?", "ta": "பருவம் எது?", "te": "ఏ కాలం?"
+    },
+    "options": [
+      { "optionId": "loamy_k", "text": { "en": "🌧️ Kharif (Monsoon)", "bn": "🌧️ খরিফ (বর্ষা)", "hi": "🌧️ खरीफ" }, "nextNode": "advisory_crop_rec", "filterKey": "season", "filterValue": "Kharif" },
+      { "optionId": "loamy_r", "text": { "en": "❄️ Rabi (Winter)", "bn": "❄️ রবি (শীত)", "hi": "❄️ रबी" }, "nextNode": "advisory_crop_rec", "filterKey": "season", "filterValue": "Rabi" },
+      { "optionId": "loamy_z", "text": { "en": "☀️ Zaid (Summer)", "bn": "☀️ জায়েদ (গ্রীষ্ম)", "hi": "☀️ जायद" }, "nextNode": "advisory_crop_rec", "filterKey": "season", "filterValue": "Zaid" }
+    ]
+  },
+  {
+    "nodeId": "select_season_alluvial",
+    "category": "crop_recommendation",
+    "stepNumber": 3,
+    "question": {
+      "en": "Which cropping season are you planning for?",
+      "bn": "পলি মাটিতে কোন মরসুমে চাষের পরিকল্পনা করছেন?",
+      "hi": "जलोढ़ मिट्टी में किस मौसम की योजना है?",
+      "mr": "कोणता हंगाम?", "pa": "ਕਿਹੜਾ ਸੀਜ਼ਨ?", "ta": "பருவம் எது?", "te": "ఏ కాలం?"
+    },
+    "options": [
+      { "optionId": "alluvial_k", "text": { "en": "🌧️ Kharif (Monsoon)", "bn": "🌧️ খরিফ (বর্ষা)", "hi": "🌧️ खरीफ" }, "nextNode": "advisory_crop_rec", "filterKey": "season", "filterValue": "Kharif" },
+      { "optionId": "alluvial_r", "text": { "en": "❄️ Rabi (Winter)", "bn": "❄️ রবি (শীত)", "hi": "❄️ रबी" }, "nextNode": "advisory_crop_rec", "filterKey": "season", "filterValue": "Rabi" },
+      { "optionId": "alluvial_z", "text": { "en": "☀️ Zaid (Summer)", "bn": "☀️ জায়েদ (গ্রীষ্ম)", "hi": "☀️ जायद" }, "nextNode": "advisory_crop_rec", "filterKey": "season", "filterValue": "Zaid" }
+    ]
+  },
+  {
+    "nodeId": "select_crop_fertilizer",
+    "category": "fertilizer",
+    "stepNumber": 2,
+    "question": {
+      "en": "Select the crop for fertilizer dose advisory:",
+      "bn": "সার নির্দেশিকার জন্য ফসল নির্বাচন করুন:",
+      "hi": "उर्वरक सलाह के लिए अपनी फसल चुनें:",
+      "mr": "खताच्या सल्ल्यासाठी पीक निवडा:",
+      "pa": "ਖਾਦ ਦੀ ਸਿਫਾਰਸ਼ ਲਈ ਫਸਲ ਚੁਣੋ:",
+      "ta": "உர ஆலோசனையற்கான பயிரைத் தேர்ந்தெடுக்கவும்:",
+      "te": "ఎరువుల సలహా కోసం పంటను ఎంచుకోండి:"
+    },
+    "options": [
+      { "optionId": "fert_paddy", "text": { "en": "🌾 Paddy (Rice)", "bn": "🌾 ধান", "hi": "🌾 धान" }, "nextNode": "advisory_fertilizer_paddy", "filterKey": "cropKey", "filterValue": "Paddy" },
+      { "optionId": "fert_wheat", "text": { "en": "🌾 Wheat", "bn": "🌾 গম", "hi": "🌾 गेहूं" }, "nextNode": "advisory_fertilizer_wheat", "filterKey": "cropKey", "filterValue": "Wheat" },
+      { "optionId": "fert_potato", "text": { "en": "🥔 Potato", "bn": "🥔 আলু", "hi": "🥔 आलू" }, "nextNode": "advisory_fertilizer_potato", "filterKey": "cropKey", "filterValue": "Potato" },
+      { "optionId": "fert_mustard", "text": { "en": "🟡 Mustard", "bn": "🟡 সরিষা", "hi": "🟡 सरसों" }, "nextNode": "advisory_fertilizer_mustard", "filterKey": "cropKey", "filterValue": "Mustard" }
+    ]
+  },
+  {
+    "nodeId": "select_crop_irrigation",
+    "category": "irrigation",
+    "stepNumber": 2,
+    "question": {
+      "en": "Select the crop for irrigation schedule:",
+      "bn": "সেচ সূচীর জন্য ফসল নির্বাচন করুন:",
+      "hi": "सिंचाई अनुसूची के लिए फसल चुनें:",
+      "mr": "सिंचन वेळापत्रकासाठी पीक निवडा:",
+      "pa": "ਸਿੰਚਾਈ ਸ਼ਡਿਊਲ ਲਈ ਫਸਲ ਚੁਣੋ:",
+      "ta": "பாசன அட்டவணைக்கான பயிர்:",
+      "te": "నీటిపారుదల సమయపట్టిక కోసం పంట:"
+    },
+    "options": [
+      { "optionId": "irr_paddy", "text": { "en": "🌾 Paddy (Rice)", "bn": "🌾 ধান", "hi": "🌾 धान" }, "nextNode": "advisory_irrigation_paddy", "filterKey": "cropKey", "filterValue": "Paddy" },
+      { "optionId": "irr_wheat", "text": { "en": "🌾 Wheat", "bn": "🌾 গম", "hi": "🌾 गेहूं" }, "nextNode": "advisory_irrigation_wheat", "filterKey": "cropKey", "filterValue": "Wheat" },
+      { "optionId": "irr_potato", "text": { "en": "🥔 Potato", "bn": "🥔 আলু", "hi": "🥔 आलू" }, "nextNode": "advisory_irrigation_potato", "filterKey": "cropKey", "filterValue": "Potato" },
+      { "optionId": "irr_mustard", "text": { "en": "🟡 Mustard", "bn": "🟡 সরিষা", "hi": "🟡 सरसों" }, "nextNode": "advisory_irrigation_mustard", "filterKey": "cropKey", "filterValue": "Mustard" },
+      { "optionId": "irr_veg", "text": { "en": "🥬 Vegetables", "bn": "🥬 শাকসবজি", "hi": "🥬 सब्जियां" }, "nextNode": "advisory_irrigation_veg", "filterKey": "cropKey", "filterValue": "General Vegetables" }
+    ]
+  },
+  {
+    "nodeId": "select_weather_condition",
+    "category": "weather",
+    "stepNumber": 2,
+    "question": {
+      "en": "Select the weather situation in your area:",
+      "bn": "আপনার এলাকায় কোন ধরণের আবহাওয়ার অবস্থা বিদ্যমান?",
+      "hi": "अपने क्षेत्र में मौसम की स्थिति चुनें:",
+      "mr": "हवामानाची परिस्थिती निवडा:",
+      "pa": "ਮੌਸਮ ਦੀ ਸਥਿਤੀ ਚੁਣੋ:",
+      "ta": "வானிலை நிலையை தேர்ந்தெடுக்கவும்:",
+      "te": "వాతావరణ పరిస్థితిని ఎంచుకోండి:"
+    },
+    "options": [
+      { "optionId": "w_rain", "text": { "en": "🌧️ Heavy Rain Forecast", "bn": "🌧️ ভারী বৃষ্টির পূর্বাভাস", "hi": "🌧️ भारी बारिश का पूर्वानुमान" }, "nextNode": "advisory_weather_rain", "filterKey": "weatherKey", "filterValue": "rain_advisory" },
+      { "optionId": "w_fog", "text": { "en": "🌫️ Dense Fog & Frost", "bn": "🌫️ ঘন কুয়াশা ও তুষারপাত", "hi": "🌫️ घना कोहरा एवं पाला" }, "nextNode": "advisory_weather_fog", "filterKey": "weatherKey", "filterValue": "fog_frost_advisory" },
+      { "optionId": "w_heat", "text": { "en": "☀️ Extreme Heatwave", "bn": "☀️ তীব্র দাবাদাহ / তীব্র গরম", "hi": "☀️ अत्यधिक भीषण गर्मी / लू" }, "nextNode": "advisory_weather_heatwave", "filterKey": "weatherKey", "filterValue": "heatwave_advisory" },
+      { "optionId": "w_storm", "text": { "en": "🌩️ Storm / Cyclone Alert", "bn": "🌩️ ঝড় ও ঘূর্ণিঝড় সতর্কতা", "hi": "🌩️ तूफान एवं चक्रवात चेतावनी" }, "nextNode": "advisory_weather_storm", "filterKey": "weatherKey", "filterValue": "storm_cyclone_advisory" }
+    ]
+  },
+  {
+    "nodeId": "advisory_paddy_yellowing",
+    "category": "disease_pest",
+    "stepNumber": 4,
+    "isAdvisoryNode": true,
+    "advisoryCategory": "disease_pest",
+    "question": { "en": "Advisory Generated", "bn": "পরামর্শ তৈরি করা হয়েছে", "hi": "सलाह तैयार की गई" },
+    "options": []
+  },
+  {
+    "nodeId": "advisory_paddy_blast",
+    "category": "disease_pest",
+    "stepNumber": 4,
+    "isAdvisoryNode": true,
+    "advisoryCategory": "disease_pest",
+    "question": { "en": "Advisory Generated", "bn": "পরামর্শ তৈরি করা হয়েছে", "hi": "सलाह तैयार की गई" },
+    "options": []
+  },
+  {
+    "nodeId": "advisory_stem_borer",
+    "category": "disease_pest",
+    "stepNumber": 4,
+    "isAdvisoryNode": true,
+    "advisoryCategory": "disease_pest",
+    "question": { "en": "Advisory Generated", "bn": "পরামর্শ তৈরি করা হয়েছে", "hi": "सलाह तैयार की गई" },
+    "options": []
+  },
+  {
+    "nodeId": "advisory_wheat_yellowing",
+    "category": "disease_pest",
+    "stepNumber": 4,
+    "isAdvisoryNode": true,
+    "advisoryCategory": "disease_pest",
+    "question": { "en": "Advisory Generated", "bn": "পরামর্শ তৈরি করা হয়েছে", "hi": "सलाह तैयार की गई" },
+    "options": []
+  },
+  {
+    "nodeId": "advisory_aphids",
+    "category": "disease_pest",
+    "stepNumber": 4,
+    "isAdvisoryNode": true,
+    "advisoryCategory": "disease_pest",
+    "question": { "en": "Advisory Generated", "bn": "পরামর্শ তৈরি করা হয়েছে", "hi": "सलाह तैयार की गई" },
+    "options": []
+  },
+  {
+    "nodeId": "advisory_root_rot",
+    "category": "disease_pest",
+    "stepNumber": 4,
+    "isAdvisoryNode": true,
+    "advisoryCategory": "disease_pest",
+    "question": { "en": "Advisory Generated", "bn": "পরামর্শ তৈরি করা হয়েছে", "hi": "सलाह तैयार की गई" },
+    "options": []
+  },
+  {
+    "nodeId": "advisory_potato_blight",
+    "category": "disease_pest",
+    "stepNumber": 4,
+    "isAdvisoryNode": true,
+    "advisoryCategory": "disease_pest",
+    "question": { "en": "Advisory Generated", "bn": "পরামর্শ তৈরি করা হয়েছে", "hi": "सलाह तैयार की गई" },
+    "options": []
+  },
+  {
+    "nodeId": "advisory_potato_yellowing",
+    "category": "disease_pest",
+    "stepNumber": 4,
+    "isAdvisoryNode": true,
+    "advisoryCategory": "disease_pest",
+    "question": { "en": "Advisory Generated", "bn": "পরামর্শ তৈরি করা হয়েছে", "hi": "सलाह तैयार की गई" },
+    "options": []
+  },
+  {
+    "nodeId": "advisory_fruit_borer",
+    "category": "disease_pest",
+    "stepNumber": 4,
+    "isAdvisoryNode": true,
+    "advisoryCategory": "disease_pest",
+    "question": { "en": "Advisory Generated", "bn": "পরামর্শ তৈরি করা হয়েছে", "hi": "सलाह तैयार की गई" },
+    "options": []
+  },
+  {
+    "nodeId": "advisory_whitefly",
+    "category": "disease_pest",
+    "stepNumber": 4,
+    "isAdvisoryNode": true,
+    "advisoryCategory": "disease_pest",
+    "question": { "en": "Advisory Generated", "bn": "পরামর্শ তৈরি করা হয়েছে", "hi": "सलाह तैयार की गई" },
+    "options": []
+  },
+  {
+    "nodeId": "advisory_crop_rec",
+    "category": "crop_recommendation",
+    "stepNumber": 4,
+    "isAdvisoryNode": true,
+    "advisoryCategory": "crop_recommendation",
+    "question": { "en": "Recommended Crops Advisory", "bn": "পরামর্শকৃত ফসলের তথ্য", "hi": "अनुशंसित फसलों की सलाह" },
+    "options": []
+  },
+  {
+    "nodeId": "advisory_fertilizer_paddy",
+    "category": "fertilizer",
+    "stepNumber": 3,
+    "isAdvisoryNode": true,
+    "advisoryCategory": "fertilizer",
+    "question": { "en": "Paddy Fertilizer Advisory", "bn": "ধানের সার নির্দেশিকা", "hi": "धान उर्वरक सलाह" },
+    "options": []
+  },
+  {
+    "nodeId": "advisory_fertilizer_wheat",
+    "category": "fertilizer",
+    "stepNumber": 3,
+    "isAdvisoryNode": true,
+    "advisoryCategory": "fertilizer",
+    "question": { "en": "Wheat Fertilizer Advisory", "bn": "গমের সার নির্দেশিকা", "hi": "गेहूं उर्वरक सलाह" },
+    "options": []
+  },
+  {
+    "nodeId": "advisory_fertilizer_potato",
+    "category": "fertilizer",
+    "stepNumber": 3,
+    "isAdvisoryNode": true,
+    "advisoryCategory": "fertilizer",
+    "question": { "en": "Potato Fertilizer Advisory", "bn": "আলুর সার নির্দেশিকা", "hi": "आलू उर्वरक सलाह" },
+    "options": []
+  },
+  {
+    "nodeId": "advisory_fertilizer_mustard",
+    "category": "fertilizer",
+    "stepNumber": 3,
+    "isAdvisoryNode": true,
+    "advisoryCategory": "fertilizer",
+    "question": { "en": "Mustard Fertilizer Advisory", "bn": "সরিষার সার নির্দেশিকা", "hi": "सरसों उर्वरक सलाह" },
+    "options": []
+  },
+  {
+    "nodeId": "advisory_irrigation_paddy",
+    "category": "irrigation",
+    "stepNumber": 3,
+    "isAdvisoryNode": true,
+    "advisoryCategory": "irrigation",
+    "question": { "en": "Paddy Irrigation Schedule", "bn": "ধানের সেচ সূচী", "hi": "धान सिंचाई समय सारिणी" },
+    "options": []
+  },
+  {
+    "nodeId": "advisory_irrigation_wheat",
+    "category": "irrigation",
+    "stepNumber": 3,
+    "isAdvisoryNode": true,
+    "advisoryCategory": "irrigation",
+    "question": { "en": "Wheat Irrigation Schedule", "bn": "গমের সেচ সূচী", "hi": "गेहूं सिंचाई समय सारिणी" },
+    "options": []
+  },
+  {
+    "nodeId": "advisory_irrigation_potato",
+    "category": "irrigation",
+    "stepNumber": 3,
+    "isAdvisoryNode": true,
+    "advisoryCategory": "irrigation",
+    "question": { "en": "Potato Irrigation Schedule", "bn": "আলুর সেচ সূচী", "hi": "आलू सिंचाई समय सारिणी" },
+    "options": []
+  },
+  {
+    "nodeId": "advisory_irrigation_mustard",
+    "category": "irrigation",
+    "stepNumber": 3,
+    "isAdvisoryNode": true,
+    "advisoryCategory": "irrigation",
+    "question": { "en": "Mustard Irrigation Schedule", "bn": "সরিষার সেচ সূচী", "hi": "सरसों सिंचाई समय सारिणी" },
+    "options": []
+  },
+  {
+    "nodeId": "advisory_irrigation_veg",
+    "category": "irrigation",
+    "stepNumber": 3,
+    "isAdvisoryNode": true,
+    "advisoryCategory": "irrigation",
+    "question": { "en": "Vegetable Irrigation Schedule", "bn": "সবজির সেচ সূচী", "hi": "सब्जी सिंचाई समय सारिणी" },
+    "options": []
+  },
+  {
+    "nodeId": "advisory_weather_rain",
+    "category": "weather",
+    "stepNumber": 3,
+    "isAdvisoryNode": true,
+    "advisoryCategory": "weather",
+    "question": { "en": "Rain Weather Advisory", "bn": "বৃষ্টির আবহাওয়া সতর্কবার্তা", "hi": "वर्षा मौसम सलाह" },
+    "options": []
+  },
+  {
+    "nodeId": "advisory_weather_fog",
+    "category": "weather",
+    "stepNumber": 3,
+    "isAdvisoryNode": true,
+    "advisoryCategory": "weather",
+    "question": { "en": "Fog & Frost Advisory", "bn": "কুয়াশা ও তুষারপাত সতর্কবার্তা", "hi": "कोहरा एवं पाला सलाह" },
+    "options": []
+  },
+  {
+    "nodeId": "advisory_weather_heatwave",
+    "category": "weather",
+    "stepNumber": 3,
+    "isAdvisoryNode": true,
+    "advisoryCategory": "weather",
+    "question": { "en": "Heatwave Advisory", "bn": "দাবাদাহ সতর্কবার্তা", "hi": "भीषण गर्मी सलाह" },
+    "options": []
+  },
+  {
+    "nodeId": "advisory_weather_storm",
+    "category": "weather",
+    "stepNumber": 3,
+    "isAdvisoryNode": true,
+    "advisoryCategory": "weather",
+    "question": { "en": "Storm / Cyclone Advisory", "bn": "ঘূর্ণিঝড় সতর্কবার্তা", "hi": "तूफान एवं चक्रवात सलाह" },
+    "options": []
+  }
+]
