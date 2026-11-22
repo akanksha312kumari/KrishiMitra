@@ -170,12 +170,4 @@ Copy `.env.example` to `.env` to customize.
 
 ---
 
-## 📸 Screenshots
 
-> _Coming soon_
-
----
-
-## 📄 License
-
-ISC © KrishiMitra Team
