@@ -1,7 +1,7 @@
 # 🌱 KrishiMitra (কৃষি মিত্র)
 
 > **Rule-Based Q&A Decision Tree Advisory System for Indian Farmers**  
-> Multilingual voice-enabled agricultural chatbot — Bengali · Hindi · English
+> Multilingual voice-enabled agricultural chatbot — Bengali · Hindi · English · Marathi · Punjabi · Tamil · Telugu
 
 ---
 
@@ -10,15 +10,15 @@
 | Feature | Details |
 |---|---|
 | 🌳 **Decision Tree** | 4-step guided advisory: Category → Crop/Soil → Symptom/Season → Verified Advisory |
-| 🗣️ **Voice Input (STT)** | Browser `SpeechRecognition` + Python server-side fallback (`stt_transcribe.py`) |
-| 🔊 **Voice Output (TTS)** | High-quality regional TTS via `/api/tts` (Google Translate audio proxy) |
-| 🌐 **Multilingual** | Bengali (বাংলা), Hindi (हिंदी), English — UI, questions, advisories all localized |
-| 🧠 **3-Layer NLP Matching** | Keyword map → Fuzzy similarity → Server-side NLP for voice option matching |
-| 🌾 **Crop Recommendations** | Soil × Season matrix (Alluvial, Loam, Clay × Kharif, Rabi, Zaid) |
-| 🐛 **Disease & Pest Advisory** | Paddy blast, stem borer, wheat rust, maize blight + more |
-| 💧 **Irrigation & Fertilizer** | Crop-specific guidance with agronomic details |
-| 📍 **Auto Location** | Geolocation-based language suggestion |
-| 🗄️ **MongoDB Backend** | 39 decision nodes + advisories seeded automatically on startup |
+| 🗣️ **Voice Input (STT)** | Browser `SpeechRecognition` (matched to active UI language) + Python server-side fallback (`stt_transcribe.py`) |
+| 🔊 **Voice Output (TTS)** | Regional TTS via `/api/tts` (with browser `SpeechSynthesis` fallback), question/advisory audio, and per-option `🔊` speaker buttons |
+| 🌐 **7 Languages** | Full UI, questions, options, and advisories localized in `bn`, `hi`, `en`, `mr`, `pa`, `ta`, `te` |
+| 🧠 **3-Layer NLP Matching** | Direct/keyword map → Fuzzy similarity → Server-side NLP for voice option matching |
+| 🌾 **Crop Recommendations** | Soil × Season matrix (Clay, Sandy, Loamy, Alluvial × Kharif, Rabi, Zaid) |
+| 🐛 **Disease & Pest Advisory** | Yellowing leaves, paddy blast, stem borer, aphids, late blight, root rot, whitefly & more |
+| 💧 **Irrigation & Fertilizer** | Crop-specific schedules, NPK ratios, organic alternatives & water-saving practices |
+| 📍 **Auto Location** | Geolocation-based regional language suggestion |
+| 🗄️ **MongoDB Backend** | 39 decision nodes + 34 verified advisory entries auto-seeded on startup (with offline JSON fallback) |
 
 ---
 
@@ -29,8 +29,8 @@ Frontend  : HTML5 · CSS3 · Vanilla JavaScript
 Backend   : Node.js · Express.js
 Database  : MongoDB (Mongoose ODM)
 Python    : SpeechRecognition (server-side STT fallback)
-TTS       : Google Translate TTS (proxied via /api/tts)
-NLP       : Custom keyword map + Levenshtein fuzzy match
+TTS       : Google Translate TTS (proxied & cached via /api/tts) + Web SpeechSynthesis fallback
+NLP       : Custom multilingual keyword map + fuzzy similarity + server matcher
 ```
 
 ---
@@ -39,41 +39,42 @@ NLP       : Custom keyword map + Levenshtein fuzzy match
 
 ```
 KrishiMitra/
-├── server.js                  # Express entry point
+├── server.js                        # Express entry point
 ├── package.json
-├── .env.example               # Environment variable template
+├── .env.example                     # Environment variable template
 │
 ├── config/
-│   └── db.js                  # MongoDB connection
+│   └── db.js                        # MongoDB connection
 │
 ├── engine/
-│   ├── ruleEngine.js          # Decision tree logic + multilingual labels
-│   ├── nlpMatcher.js          # Server-side NLP keyword matcher
-│   └── stt_transcribe.py      # Python STT fallback (SpeechRecognition)
+│   ├── ruleEngine.js                # Decision tree logic + 7-language advisory builder
+│   ├── nlpMatcher.js                # Server-side NLP keyword matcher
+│   └── stt_transcribe.py            # Python STT fallback (SpeechRecognition)
 │
 ├── models/
-│   ├── DecisionNode.js        # Mongoose schema: decision tree nodes
-│   └── Knowledge.js           # Mongoose schema: advisory knowledge base
+│   ├── DecisionNode.js              # Mongoose schema: decision tree nodes
+│   └── Knowledge.js                 # Mongoose schema: advisory knowledge base
 │
 ├── routes/
-│   └── api.js                 # REST API routes (/api/session, /api/tts, etc.)
+│   └── api.js                       # REST API routes (/api/decision/*, /api/tts, /api/voice/*, etc.)
 │
 ├── seed/
-│   └── seedDatabase.js        # Auto-seeds MongoDB with nodes + advisories
+│   └── seedDatabase.js              # Auto-seeds MongoDB with 7-language nodes & advisories
 │
 ├── knowledge/
-│   ├── decision_tree_nodes.json
-│   ├── knowledge_base.json
-│   └── translations.json
+│   ├── decision_tree_nodes.json     # 39 decision tree nodes in 7 languages
+│   ├── knowledge_base.json          # Core crop/disease/irrigation/fertilizer/weather data
+│   ├── advisory_translations.json   # 7-language localized advisory content
+│   └── translations.json            # Multilingual prompts & options
 │
 ├── static/
-│   ├── index.html             # Single-page frontend
-│   ├── script.js              # UI logic, voice, TTS, NLP matching
-│   └── style.css              # Responsive green-themed UI
+│   ├── index.html                   # Single-page frontend
+│   ├── script.js                    # UI logic, per-option TTS, STT, 3-layer voice matching
+│   └── style.css                    # Responsive green-themed UI
 │
 └── tests/
-    ├── test_rule_engine.js    # Rule engine + advisory flow tests (5 tests)
-    └── test_voice_matcher.js  # Voice NLP matcher tests (8 tests)
+    ├── test_rule_engine.js          # Rule engine + 7-language advisory tests (6 test blocks)
+    └── test_voice_matcher.js        # Voice NLP matcher tests (8 tests)
 ```
 
 ---
@@ -114,31 +115,38 @@ Open **http://127.0.0.1:5000** in your browser.
 
 | Method | Endpoint | Description |
 |---|---|---|
-| `POST` | `/api/session/start` | Start a new advisory session |
-| `POST` | `/api/session/select` | Select a decision tree option |
-| `GET` | `/api/tts?text=...&lang=bn` | Text-to-speech audio stream |
-| `POST` | `/api/voice/transcribe` | Server-side speech-to-text (Python) |
-| `POST` | `/api/voice/process` | NLP match transcript to options |
-| `GET` | `/api/health` | Health check |
+| `GET` | `/api/languages` | List supported languages and locales |
+| `POST` | `/api/location/language` | Suggest regional language from GPS coordinates or state |
+| `POST` | `/api/decision/start` | Start a new decision tree session |
+| `POST` | `/api/decision/next` | Process selected option and return next node or advisory |
+| `GET` | `/api/advisory` | Fetch localized advisory by category, key, soil, season, and `lang` |
+| `GET` | `/api/crops` | List supported crops |
+| `GET` | `/api/tts?text=...&lang=bn` | Text-to-speech audio stream (cached MP3) |
+| `POST` | `/api/voice/transcribe` | Server-side speech-to-text fallback (Python) |
+| `POST` | `/api/voice/process` | NLP match transcript to current options |
+| `POST` | `/api/reset` | Reset decision session state |
+| `POST` | `/api/chat` | Legacy chat compatibility endpoint |
 
 ---
 
 ## 🗣️ Supported Languages
 
-| Language | Code | UI | TTS | STT |
-|---|---|---|---|---|
-| বাংলা (Bengali) | `bn` | ✅ | ✅ | ✅ |
-| हिंदी (Hindi) | `hi` | ✅ | ✅ | ✅ |
-| English | `en` | ✅ | ✅ | ✅ |
-| मराठी (Marathi) | `mr` | Partial | ✅ | ✅ |
-| ਪੰਜਾਬੀ (Punjabi) | `pa` | Partial | ✅ | ✅ |
+| Language | Code | UI & Tree | Advisories | TTS | STT |
+|---|---|---|---|---|---|
+| বাংলা (Bengali) | `bn` | ✅ | ✅ | ✅ | ✅ |
+| हिंदी (Hindi) | `hi` | ✅ | ✅ | ✅ | ✅ |
+| English | `en` | ✅ | ✅ | ✅ | ✅ |
+| मराठी (Marathi) | `mr` | ✅ | ✅ | ✅ | ✅ |
+| ਪੰਜਾਬੀ (Punjabi) | `pa` | ✅ | ✅ | ✅ | ✅ |
+| தமிழ் (Tamil) | `ta` | ✅ | ✅ | ✅ | ✅ |
+| తెలుగు (Telugu) | `te` | ✅ | ✅ | ✅ | ✅ |
 
 ---
 
 ## 🧪 Running Tests
 
 ```bash
-# Rule engine + advisory flow (5 tests)
+# Rule engine + multilingual advisory flow (6 test blocks)
 npm test
 
 # Voice NLP matcher (8 tests)
@@ -151,11 +159,11 @@ node tests/test_voice_matcher.js
 
 When a farmer speaks, the transcript goes through 3 layers:
 
-1. **Keyword Map** — instant offline match against multilingual keyword arrays (priority-scored)
-2. **Fuzzy Similarity** — Levenshtein edit-distance against displayed option text (threshold: 0.55)
+1. **Direct & Keyword Map** — instant offline match against option labels and multilingual keyword arrays (priority-scored)
+2. **Fuzzy Similarity** — edit-distance similarity against displayed option text (threshold: 0.55)
 3. **Server NLP** — `POST /api/voice/process` for server-side semantic matching
 
-The first layer that returns a confident match wins.
+The first layer that returns a confident match wins. Each question and option card also provides a `🔊` speaker button for one-tap regional audio playback.
 
 ---
 
@@ -167,7 +175,3 @@ The first layer that returns a confident match wins.
 | `PORT` | `5000` | Server port |
 
 Copy `.env.example` to `.env` to customize.
-
----
-
-

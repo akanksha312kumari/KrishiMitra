@@ -269,7 +269,8 @@ body {
 }
 
 .speak-btn.playing,
-.tts-listen-btn.playing {
+.tts-listen-btn.playing,
+.option-speak-btn.playing {
   background: #bbf7d0 !important;
   color: #14532d !important;
   border-color: #22c55e !important;
@@ -288,7 +289,14 @@ body {
   gap: 14px;
 }
 
+.option-item {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
 .option-btn {
+  flex: 1;
   background: #ffffff;
   border: 2px solid #e5e7eb;
   border-radius: 12px;
@@ -303,6 +311,28 @@ body {
   align-items: center;
   gap: 10px;
   box-shadow: var(--shadow-sm);
+}
+
+.option-speak-btn {
+  background: #f0fdf4;
+  color: var(--primary-green);
+  border: 2px solid #bbf7d0;
+  border-radius: 12px;
+  padding: 0 12px;
+  font-size: 1.05rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.option-speak-btn:hover {
+  background: #dcfce7;
+  border-color: var(--emerald);
+  transform: translateY(-2px);
 }
 
 .option-btn:hover {

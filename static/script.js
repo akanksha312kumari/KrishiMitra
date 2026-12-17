@@ -445,12 +445,29 @@ function renderQuestionNode(data) {
   grid.innerHTML = "";
 
   currentOptions.forEach(opt => {
+    const item = document.createElement("div");
+    item.className = "option-item";
+
     const btn = document.createElement("button");
     btn.className = "option-btn";
     btn.id = `optBtn_${opt.optionId}`;
     btn.innerHTML = `<span class="opt-bullet">🌱</span> <span>${opt.text}</span>`;
     btn.onclick = () => selectOption(opt.optionId, opt.text);
-    grid.appendChild(btn);
+
+    const speakOptBtn = document.createElement("button");
+    speakOptBtn.type = "button";
+    speakOptBtn.className = "option-speak-btn";
+    speakOptBtn.innerText = "🔊";
+    speakOptBtn.title = UI_TEXT[currentLang]?.speakQuestion || "Listen";
+    speakOptBtn.setAttribute("aria-label", `Listen option: ${opt.text}`);
+    speakOptBtn.onclick = (e) => {
+      e.stopPropagation();
+      speakOption(opt.text, speakOptBtn);
+    };
+
+    item.appendChild(btn);
+    item.appendChild(speakOptBtn);
+    grid.appendChild(item);
   });
 
   // Automatically read question aloud
@@ -666,10 +683,10 @@ function hideTranslationTag() {
 // Robust Regional Text-to-Speech Engine (Bengali, Hindi, English)
 // =======================================================
 
-function updateSpeakingUI(isSpeaking) {
+function updateSpeakingUI(isSpeaking, activeOptionBtn = null) {
   const speakBtns = document.querySelectorAll(".speak-btn, .tts-listen-btn");
   speakBtns.forEach(btn => {
-    if (isSpeaking) {
+    if (isSpeaking && !activeOptionBtn) {
       btn.classList.add("playing");
       if (!btn.dataset.originalText) btn.dataset.originalText = btn.innerText;
       btn.innerText = "🔊 Speaking...";
@@ -678,11 +695,18 @@ function updateSpeakingUI(isSpeaking) {
       if (btn.dataset.originalText) btn.innerText = btn.dataset.originalText;
     }
   });
+
+  document.querySelectorAll(".option-speak-btn.playing").forEach(btn => {
+    btn.classList.remove("playing");
+  });
+  if (isSpeaking && activeOptionBtn) {
+    activeOptionBtn.classList.add("playing");
+  }
 }
 
-function speakText(text, lang = null) {
+function speakText(text, lang = null, { interrupt = false, optionBtn = null } = {}) {
   if (!text) return;
-  if (ttsLock) {
+  if (!interrupt && ttsLock) {
     console.log("[TTS] Blocked: another TTS is already playing.");
     return;
   }
@@ -693,7 +717,7 @@ function speakText(text, lang = null) {
 
   // Clean text: strip emojis, markdown symbols, extra whitespace
   const cleanText = text
-    .replace(/[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/gu, '')
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\uFE0F]/gu, '')
     .replace(/[*_#~`]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
@@ -701,7 +725,7 @@ function speakText(text, lang = null) {
   if (!cleanText) return;
 
   ttsLock = true; // Acquire the lock
-  updateSpeakingUI(true);
+  updateSpeakingUI(true, optionBtn);
 
   // Strategy 1: High-Quality Online Regional TTS (/api/tts)
   // Provides fluent, human-sounding Bengali (and other Indian languages) on any browser/OS
@@ -737,17 +761,17 @@ function speakText(text, lang = null) {
   const playPromise = audio.play();
   if (playPromise !== undefined) {
     playPromise.catch(err => {
-      // NotAllowedError = browser autoplay policy — audio WILL play on user gesture, don't double-speak
+      // NotAllowedError = browser autoplay policy — release lock so manual clicks work
       // Other errors = genuine failure → fallback to browser synthesis
       if (!didFallback && err.name !== 'NotAllowedError') {
         didFallback = true;
         console.warn("Audio play failed (not autoplay policy), using SpeechSynthesis fallback:", err.message);
         speakWithBrowserSynthesis(cleanText, targetLang);
-      } else {
-        // Autoplay policy or already handled — do NOT fire browser synthesis
-        if (err.name === 'NotAllowedError') {
-          console.info("[TTS] Autoplay blocked by browser. Audio will play on next user interaction.");
-        }
+      } else if (err.name === 'NotAllowedError') {
+        console.info("[TTS] Autoplay blocked by browser. Click a speaker button to play.");
+        ttsLock = false;
+        updateSpeakingUI(false);
+        currentAudioPlayer = null;
       }
     });
   }
@@ -802,11 +826,15 @@ function speakWithBrowserSynthesis(cleanText, targetLang) {
 }
 
 function speakCurrentQuestion() {
-  speakText(currentQuestionText, currentLang);
+  speakText(currentQuestionText, currentLang, { interrupt: true });
+}
+
+function speakOption(optionText, optionBtn = null) {
+  speakText(optionText, currentLang, { interrupt: true, optionBtn });
 }
 
 function speakAdvisory() {
-  speakText(currentAdvisoryText, currentLang);
+  speakText(currentAdvisoryText, currentLang, { interrupt: true });
 }
 
 function stopSpeech() {
