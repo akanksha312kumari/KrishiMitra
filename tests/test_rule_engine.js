@@ -74,6 +74,39 @@ async function runTests() {
   assert.ok(recFinal.advisoryData);
   console.log("✅ Passed! Crop Advisory Title:", recFinal.advisoryData.title);
 
+  // Test 6: Multilingual Advisory Verification (hi, bn, mr, pa, ta, te must NOT return English content)
+  console.log("\n[Test 6] Testing Multilingual Advisories across all categories & languages...");
+  const langsToCheck = ['hi', 'bn', 'mr', 'pa', 'ta', 'te'];
+  for (const lang of langsToCheck) {
+    // 6a: Disease - Yellowing_Leaves_Remedy (exact case from user screenshot)
+    const dAdv = await ruleEngine.buildAdvisory({ category: 'disease_pest' }, { category: 'disease_pest', diseaseKey: 'Yellowing_Leaves_Remedy' }, lang);
+    assert.ok(!dAdv.content.includes('Older leaves turning pale yellow'), `${lang} Yellowing_Leaves_Remedy leaked English symptoms`);
+    assert.ok(!dAdv.content.includes('Nitrogen deficiency or root waterlogging'), `${lang} Yellowing_Leaves_Remedy leaked English cause`);
+    assert.ok(!dAdv.content.includes('Foliar spray of 1% Urea solution'), `${lang} Yellowing_Leaves_Remedy leaked English management`);
+
+    // 6b: Disease - Paddy_Blast
+    const bAdv = await ruleEngine.buildAdvisory({ category: 'disease_pest' }, { category: 'disease_pest', diseaseKey: 'Paddy_Blast' }, lang);
+    assert.ok(!bAdv.content.includes('Spindle-shaped brown spots'), `${lang} Paddy_Blast leaked English symptoms`);
+
+    // 6c: Fertilizer - Paddy
+    const fAdv = await ruleEngine.buildAdvisory({ category: 'fertilizer' }, { category: 'fertilizer', cropKey: 'Paddy' }, lang);
+    assert.ok(!fAdv.content.includes('Full P & K as basal dose'), `${lang} Fertilizer leaked English timing`);
+
+    // 6d: Irrigation - Wheat
+    const iAdv = await ruleEngine.buildAdvisory({ category: 'irrigation' }, { category: 'irrigation', cropKey: 'Wheat' }, lang);
+    assert.ok(!iAdv.content.includes('Requires 4 to 6 irrigations'), `${lang} Irrigation leaked English schedule`);
+
+    // 6e: Weather - rain_advisory
+    const wAdv = await ruleEngine.buildAdvisory({ category: 'weather' }, { category: 'weather', weatherKey: 'rain_advisory' }, lang);
+    assert.ok(!wAdv.content.includes('Do not spray pesticides'), `${lang} Weather leaked English advisory`);
+
+    // 6f: Crop Recommendation - alluvial + Zaid
+    const cAdv = await ruleEngine.buildAdvisory({ category: 'crop_recommendation' }, { category: 'crop_recommendation', soilType: 'alluvial', season: 'Zaid' }, lang);
+    assert.ok(!cAdv.content.includes('Maintains good tilth'), `${lang} CropRec leaked English details`);
+    assert.ok(!cAdv.content.includes('Pulse crops'), `${lang} CropRec leaked English crop name`);
+  }
+  console.log("✅ Passed! All 6 non-English languages (hi, bn, mr, pa, ta, te) return localized advisories across all 5 categories.");
+
   console.log("\n=========================================");
   console.log("🎉 ALL RULE ENGINE TESTS PASSED CLEANLY!");
   console.log("=========================================");

@@ -104,14 +104,6 @@
 
     <!-- Voice Input & Search Footer -->
     <footer class="input-section">
-      <!-- Quick Voice Speech Suggestion Chips -->
-      <div class="quick-voice-container">
-        <span class="quick-voice-label">🎙️ Quick Voice:</span>
-        <div id="quickVoiceChips" class="quick-voice-chips">
-          <!-- Dynamic voice prompts for current node -->
-        </div>
-      </div>
-
       <!-- Active Audio Recording Banner -->
       <div id="recordingBanner" class="recording-banner" style="display: none;">
         <div class="recording-live-indicator">
@@ -130,18 +122,6 @@
       </div>
 
       <div class="input-container">
-        <!-- Voice Input Language Selector -->
-        <div class="voice-lang-picker">
-          <label for="voiceLangSelect" title="Voice Recognition Language">🎤 Voice:</label>
-          <select id="voiceLangSelect" onchange="changeVoiceLanguage()">
-            <option value="auto">Auto (Match UI)</option>
-            <option value="bn-IN" selected>বাংলা (bn-IN)</option>
-            <option value="bn-BD">বাংলা (bn-BD)</option>
-            <option value="en-IN">English (India)</option>
-            <option value="hi-IN">हिंदी (Hindi)</option>
-          </select>
-        </div>
-
         <!-- Microphone Recording & STT Button -->
         <button id="micBtn" class="mic-button" onclick="toggleVoiceInput()" title="Record voice input and transcribe">
           <span class="mic-icon">🎙️</span>

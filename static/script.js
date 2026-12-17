@@ -1,6 +1,5 @@
 let sessionState = {};
 let currentLang = "bn"; // Default regional language (Bengali)
-let currentVoiceLang = "auto";
 let currentOptions = [];
 let currentQuestionText = "";
 let currentAdvisoryText = "";
@@ -35,42 +34,91 @@ const UI_TEXT = {
     selectBtn: "Select",
     micListening: "🎙️ Listening... Speak the option text",
     micError: "⚠️ Voice recognition error or mic permission denied.",
-    micUnsupported: "⚠️ Web Speech not supported. You can tap quick-voice chips or type.",
+    micUnsupported: "⚠️ Web Speech not supported. Please click an option or type.",
     speakQuestion: "🔊 Listen Question",
     startOver: "🔄 Start Over",
     steps: ["1. Category", "2. Crop / Soil", "3. Symptom / Season", "4. Verified Advisory"],
     advisoryBadge: "✅ Verified Agricultural Advisory (MongoDB)",
     ttsListenBtn: "🔊 Listen Advisory (TTS)",
-    startNewAdvisory: "🌱 Start New Advisory Query",
-    quickVoiceLabel: "🎙️ Quick Voice:"
+    startNewAdvisory: "🌱 Start New Advisory Query"
   },
   bn: {
     placeholder: "বিকল্পটি বলুন বা লিখুন...",
     selectBtn: "নির্বাচন",
     micListening: "🎙️ শুনছি... বিকল্পের নাম বা আপনার সমস্যাটি বলুন",
     micError: "⚠️ ভয়েস শনাক্তকরণ ত্রুটি বা মাইক্রোফোন অনুমতি প্রয়োজন।",
-    micUnsupported: "⚠️ এই ব্রাউজারে অফলাইন ভয়েস সমর্থন নেই। নিচের কুইক-ভয়েস বা অপশন চাপুন।",
+    micUnsupported: "⚠️ এই ব্রাউজারে অফলাইন ভয়েস সমর্থন নেই। অনুগ্রহ করে অপশন চাপুন বা লিখুন।",
     speakQuestion: "🔊 প্রশ্ন শুনুন",
     startOver: "🔄 নতুন শুরু",
     steps: ["১. বিষয়", "২. ফসল / মাটি", "৩. লক্ষণ / মরশুম", "৪. যাচাইকৃত পরামর্শ"],
     advisoryBadge: "✅ যাচাইকৃত কৃষি পরামর্শ (MongoDB)",
     ttsListenBtn: "🔊 পরামর্শ শুনুন (TTS)",
-    startNewAdvisory: "🌱 নতুন পরামর্শ অনুসন্ধান শুরু করুন",
-    quickVoiceLabel: "🎙️ কুইক ভয়েস:"
+    startNewAdvisory: "🌱 নতুন পরামর্শ অনুসন্ধান শুরু করুন"
   },
   hi: {
     placeholder: "विकल्प बोलें या लिखें...",
     selectBtn: "चुनें",
     micListening: "🎙️ सुन रहा हूँ... विकल्प या समस्या का नाम बोलें",
     micError: "⚠️ वॉइस पहचान त्रुटि या माइक अनुमति की आवश्यकता है।",
-    micUnsupported: "⚠️ वॉइस पहचान समर्थित नहीं है। त्वरित विकल्प दबाएं।",
+    micUnsupported: "⚠️ वॉइस पहचान समर्थित नहीं है। कृपया विकल्प चुनें या लिखें।",
     speakQuestion: "🔊 प्रश्न सुनें",
     startOver: "🔄 पुनः आरंभ",
     steps: ["१. श्रेणी", "२. फसल / मिट्टी", "३. लक्षण / मौसम", "४. प्रमाणित सलाह"],
     advisoryBadge: "✅ प्रमाणित कृषि सलाह (MongoDB)",
     ttsListenBtn: "🔊 सलाह सुनें (TTS)",
-    startNewAdvisory: "🌱 नई सलाह खोज शुरू करें",
-    quickVoiceLabel: "🎙️ त्वरित विकल्प:"
+    startNewAdvisory: "🌱 नई सलाह खोज शुरू करें"
+  },
+  mr: {
+    placeholder: "पर्याय बोला किंवा टाइप करा...",
+    selectBtn: "निवडा",
+    micListening: "🎙️ ऐकत आहे... पर्यायाचे नाव बोला",
+    micError: "⚠️ आवाज ओळख त्रुटी किंवा माइक परवानगी आवश्यक आहे.",
+    micUnsupported: "⚠️ या ब्राउझरमध्ये आवाज ओळख उपलब्ध नाही. पर्याय निवडा किंवा टाइप करा.",
+    speakQuestion: "🔊 प्रश्न ऐका",
+    startOver: "🔄 पुन्हा सुरू करा",
+    steps: ["१. विषय", "२. पीक / माती", "३. लक्षणे / हंगाम", "४. प्रमाणित सल्ला"],
+    advisoryBadge: "✅ प्रमाणित कृषी सल्ला (MongoDB)",
+    ttsListenBtn: "🔊 सल्ला ऐका (TTS)",
+    startNewAdvisory: "🌱 नवीन सल्ला शोध सुरू करा"
+  },
+  pa: {
+    placeholder: "ਵਿਕਲਪ ਬੋਲੋ ਜਾਂ ਲਿਖੋ...",
+    selectBtn: "ਚੁਣੋ",
+    micListening: "🎙️ ਸੁਣ ਰਿਹਾ ਹਾਂ... ਵਿਕਲਪ ਦਾ ਨਾਮ ਬੋਲੋ",
+    micError: "⚠️ ਆਵਾਜ਼ ਪਛਾਣ ਗਲਤੀ ਜਾਂ ਮਾਈਕ ਦੀ ਇਜਾਜ਼ਤ ਲੋੜੀਂਦੀ ਹੈ।",
+    micUnsupported: "⚠️ ਆਵਾਜ਼ ਪਛਾਣ ਸਮਰਥਿਤ ਨਹੀਂ ਹੈ। ਵਿਕਲਪ ਚੁਣੋ ਜਾਂ ਲਿਖੋ।",
+    speakQuestion: "🔊 ਸਵਾਲ ਸੁਣੋ",
+    startOver: "🔄 ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ",
+    steps: ["੧. ਸ਼੍ਰੇਣੀ", "੨. ਫਸਲ / ਮਿੱਟੀ", "੩. ਲੱਛਣ / ਸੀਜ਼ਨ", "੪. ਪ੍ਰਮਾਣਿਤ ਸਲਾਹ"],
+    advisoryBadge: "✅ ਪ੍ਰਮਾਣਿਤ ਖੇਤੀਬਾੜੀ ਸਲਾਹ (MongoDB)",
+    ttsListenBtn: "🔊 ਸਲਾਹ ਸੁਣੋ (TTS)",
+    startNewAdvisory: "🌱 ਨਵੀਂ ਸਲਾਹ ਖੋਜ ਸ਼ੁਰੂ ਕਰੋ"
+  },
+  ta: {
+    placeholder: "விருப்பத்தை பேசவும் அல்லது தட்டச்சு செய்யவும்...",
+    selectBtn: "தேர்ந்தெடு",
+    micListening: "🎙️ கேட்கிறது... விருப்பத்தைக் கூறவும்",
+    micError: "⚠️ குரல் அடையாளப் பிழை அல்லது மைக் அனுமதி தேவை.",
+    micUnsupported: "⚠️ குரல் அடையாளம் ஆதரிக்கப்படவில்லை. விருப்பத்தைத் தட்டவும் அல்லது தட்டச்சு செய்யவும்.",
+    speakQuestion: "🔊 கேள்வியைக் கேள்",
+    startOver: "🔄 மீண்டும் தொடங்கு",
+    steps: ["1. வகை", "2. பயிர் / மண்", "3. அறிகுறி / பருவம்", "4. சரிபார்க்கப்பட்ட ஆலோசனை"],
+    advisoryBadge: "✅ சரிபார்க்கப்பட்ட வேளாண் ஆலோசனை (MongoDB)",
+    ttsListenBtn: "🔊 ஆலோசனையைக் கேள் (TTS)",
+    startNewAdvisory: "🌱 புதிய ஆலோசனையைத் தொடங்கு"
+  },
+  te: {
+    placeholder: "ఎంపికను మాట్లాడండి లేదా టైప్ చేయండి...",
+    selectBtn: "ఎంచుకోండి",
+    micListening: "🎙️ వింటోంది... ఎంపిక పేరు చెప్పండి",
+    micError: "⚠️ వాయిస్ గుర్తింపు లోపం లేదా మైక్ అనుమతి అవసరం.",
+    micUnsupported: "⚠️ వాయిస్ గుర్తింపుకు మద్దతు లేదు. ఎంపికను నొక్కండి లేదా టైప్ చేయండి.",
+    speakQuestion: "🔊 ప్రశ్న వినండి",
+    startOver: "🔄 మళ్ళీ ప్రారంభించండి",
+    steps: ["1. వర్గం", "2. పంట / నేల", "3. లక్షణం / కాలం", "4. ధృవీకరించబడిన సలహా"],
+    advisoryBadge: "✅ ధృవీకరించబడిన వ్యవసాయ సలహా (MongoDB)",
+    ttsListenBtn: "🔊 సలహా వినండి (TTS)",
+    startNewAdvisory: "🌱 కొత్త సలహా శోధన ప్రారంభించండి"
   }
 };
 
@@ -330,13 +378,6 @@ function changeLanguage() {
   startDecisionTree();
 }
 
-function changeVoiceLanguage() {
-  currentVoiceLang = document.getElementById("voiceLangSelect").value;
-  const statusElem = document.getElementById("voiceStatus");
-  statusElem.className = "voice-status";
-  statusElem.innerText = `🎤 Voice recognition language set to: ${currentVoiceLang === 'auto' ? 'Auto (' + currentLang + ')' : currentVoiceLang}`;
-}
-
 function updateUITexts() {
   const texts = UI_TEXT[currentLang] || UI_TEXT["en"];
   document.getElementById("userInput").placeholder = texts.placeholder;
@@ -360,11 +401,16 @@ function updateUITexts() {
       sElem.innerText = texts.steps[i - 1];
     }
   }
+}
 
-  const qvLabel = document.querySelector(".quick-voice-label");
-  if (qvLabel && texts.quickVoiceLabel) {
-    qvLabel.innerText = texts.quickVoiceLabel;
-  }
+function formatAdvisoryHtml(text) {
+  const escaped = (text || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+  return escaped
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\n/g, "<br>");
 }
 
 // Render Decision Tree Question & Option Cards
@@ -373,7 +419,6 @@ function renderQuestionNode(data) {
   currentOptions = data.options || [];
 
   updateStepTracker(data.stepNumber || 1, data.isAdvisoryNode);
-  renderQuickVoiceChips(currentOptions);
 
   if (data.isAdvisoryNode) {
     // Show Final Advisory Card
@@ -383,7 +428,7 @@ function renderQuestionNode(data) {
     const adv = data.advisoryData || {};
     document.getElementById("advisoryTitle").innerText = adv.title || "Agricultural Advisory";
     currentAdvisoryText = `${adv.title}\n\n${adv.content}`;
-    document.getElementById("advisoryBody").innerText = adv.content || "Advisory information retrieved successfully.";
+    document.getElementById("advisoryBody").innerHTML = formatAdvisoryHtml(adv.content || "Advisory information retrieved successfully.");
 
     speakText(currentAdvisoryText, currentLang);
     return;
@@ -410,30 +455,6 @@ function renderQuestionNode(data) {
 
   // Automatically read question aloud
   speakText(currentQuestionText, currentLang);
-}
-
-// Render Quick Voice Suggestion Chips
-function renderQuickVoiceChips(options) {
-  const container = document.getElementById("quickVoiceChips");
-  if (!container) return;
-  container.innerHTML = "";
-
-  if (!options || options.length === 0) {
-    container.innerHTML = `<span style="font-size:0.8rem; color:#9ca3af;">Advisory complete</span>`;
-    return;
-  }
-
-  options.forEach(opt => {
-    const chip = document.createElement("button");
-    chip.className = "voice-chip";
-    const label = opt.text.replace(/^[^\w\u0980-\u09FF\u0900-\u097F]+/, '');
-    chip.innerHTML = `<span>🎙️</span> <span>${label}</span>`;
-    chip.onclick = () => {
-      document.getElementById("userInput").value = label;
-      processSpokenTranscript(label);
-    };
-    container.appendChild(chip);
-  });
 }
 
 // Select an option from decision tree
@@ -506,7 +527,7 @@ function matchClientSpeechIntent(text) {
 
   // 1. Direct label match
   for (const opt of currentOptions) {
-    const optLabel = (opt.text || '').toLowerCase().replace(/^[^\w\u0980-\u09FF\u0900-\u097F]+/, '').trim();
+    const optLabel = (opt.text || '').toLowerCase().replace(/^[^\w\u0900-\u09FF\u0A00-\u0A7F\u0B80-\u0BFF\u0C00-\u0C7F]+/, '').trim();
     if (optLabel.length > 2 && (clean === optLabel || clean.includes(optLabel) || optLabel.includes(clean))) {
       return { optionId: opt.optionId, text: opt.text, confidence: 0.98, type: 'direct' };
     }
@@ -815,11 +836,6 @@ let audioProcessor = null;
 let pcmSamples = [];
 
 function getActiveVoiceLocale() {
-  if (currentVoiceLang && currentVoiceLang !== "auto") {
-    return currentVoiceLang;
-  }
-  if (currentLang === 'bn') return 'bn-IN';
-  if (currentLang === 'hi') return 'hi-IN';
   return LOCALE_MAP[currentLang] || 'en-IN';
 }
 

@@ -4,7 +4,26 @@ const path = require('path');
 const { connectDB, getIsConnected } = require('../config/db');
 const DecisionNode = require('../models/DecisionNode');
 const { CropRecommendation, Irrigation, Fertilizer, DiseasePest, WeatherAdvisory } = require('../models/Knowledge');
-const { CROP_REC_DETAILS } = require('../engine/ruleEngine');
+const { CROP_REC_DETAILS, CROP_TRANSLATIONS } = require('../engine/ruleEngine');
+
+const LANGS = ['en', 'bn', 'hi', 'mr', 'pa', 'ta', 'te'];
+
+function buildLangMap(transObj, fallbackEn) {
+  const map = {};
+  for (const l of LANGS) {
+    map[l] = (transObj && transObj[l]) || fallbackEn;
+  }
+  return map;
+}
+
+function buildCropNameMap(cropKey) {
+  const trans = CROP_TRANSLATIONS[cropKey] || {};
+  const map = { en: cropKey };
+  for (const l of LANGS) {
+    if (l !== 'en') map[l] = trans[l] || cropKey;
+  }
+  return map;
+}
 
 async function seedDatabase() {
   console.log('[Seeder] Starting MongoDB database seed process...');
@@ -25,8 +44,11 @@ async function seedDatabase() {
       console.log(`[Seeder] Successfully seeded ${nodesData.length} Decision Tree Nodes into MongoDB.`);
     }
 
-    // 2. Load Knowledge Base JSON
+    // 2. Load Knowledge Base JSON & Advisory Translations JSON
     const kbPath = path.join(__dirname, '..', 'knowledge', 'knowledge_base.json');
+    const transPath = path.join(__dirname, '..', 'knowledge', 'advisory_translations.json');
+    const advTrans = fs.existsSync(transPath) ? JSON.parse(fs.readFileSync(transPath, 'utf8')) : {};
+
     if (fs.existsSync(kbPath)) {
       const kbData = JSON.parse(fs.readFileSync(kbPath, 'utf8'));
 
@@ -36,18 +58,13 @@ async function seedDatabase() {
       for (const [soilType, seasonObj] of Object.entries(kbData.crop_recommendation || {})) {
         for (const [season, data] of Object.entries(seasonObj)) {
           const sLower = soilType.toLowerCase();
-          const bnDetail = (CROP_REC_DETAILS[sLower] && CROP_REC_DETAILS[sLower][season]) ? CROP_REC_DETAILS[sLower][season].bn : data.details;
-          const hiDetail = (CROP_REC_DETAILS[sLower] && CROP_REC_DETAILS[sLower][season]) ? CROP_REC_DETAILS[sLower][season].hi : data.details;
+          const detailTrans = CROP_REC_DETAILS[sLower] && CROP_REC_DETAILS[sLower][season];
 
           cropRecDocs.push({
             soilType: sLower,
             season,
             recommendedCrops: data.recommended_crops,
-            details: {
-              en: data.details,
-              bn: bnDetail,
-              hi: hiDetail
-            }
+            details: buildLangMap(detailTrans, data.details)
           });
         }
       }
@@ -57,13 +74,15 @@ async function seedDatabase() {
       // Seed Irrigation
       await Irrigation.deleteMany({});
       const irrDocs = [];
+      const irrTransMap = advTrans.irrigation_management || {};
       for (const [cropKey, data] of Object.entries(kbData.irrigation_management || {})) {
+        const t = irrTransMap[cropKey] || {};
         irrDocs.push({
           cropKey,
-          cropName: { en: cropKey, bn: cropKey, hi: cropKey },
-          schedule: { en: data.schedule, bn: data.schedule, hi: data.schedule },
-          criticalStages: { en: data.critical_stages, bn: data.critical_stages, hi: data.critical_stages },
-          advice: { en: data.advice, bn: data.advice, hi: data.advice }
+          cropName: buildCropNameMap(cropKey),
+          schedule: buildLangMap(t.schedule, data.schedule),
+          criticalStages: buildLangMap(t.critical_stages, data.critical_stages),
+          advice: buildLangMap(t.advice, data.advice)
         });
       }
       await Irrigation.insertMany(irrDocs);
@@ -72,14 +91,16 @@ async function seedDatabase() {
       // Seed Fertilizer
       await Fertilizer.deleteMany({});
       const fertDocs = [];
+      const fertTransMap = advTrans.fertilizer_advisory || {};
       for (const [cropKey, data] of Object.entries(kbData.fertilizer_advisory || {})) {
         if (cropKey.includes('_Remedy')) continue;
+        const t = fertTransMap[cropKey] || {};
         fertDocs.push({
           cropKey,
-          cropName: { en: cropKey, bn: cropKey, hi: cropKey },
+          cropName: buildCropNameMap(cropKey),
           npkRatio: data.NPK_ratio,
-          applicationTiming: { en: data.application_timing, bn: data.application_timing, hi: data.application_timing },
-          organicAlternative: { en: data.organic_alternative, bn: data.organic_alternative, hi: data.organic_alternative }
+          applicationTiming: buildLangMap(t.application_timing, data.application_timing),
+          organicAlternative: buildLangMap(t.organic_alternative, data.organic_alternative)
         });
       }
       await Fertilizer.insertMany(fertDocs);
@@ -88,45 +109,48 @@ async function seedDatabase() {
       // Seed Disease & Pest
       await DiseasePest.deleteMany({});
       const dpDocs = [];
+      const dpTransMap = advTrans.disease_pest || {};
 
-      // Yellowing remedy
       if (kbData.fertilizer_advisory && kbData.fertilizer_advisory.Yellowing_Leaves_Remedy) {
         const y = kbData.fertilizer_advisory.Yellowing_Leaves_Remedy;
+        const t = dpTransMap.Yellowing_Leaves_Remedy || {};
         dpDocs.push({
           diseaseKey: 'Yellowing_Leaves_Remedy',
           category: 'disease',
           cropKey: 'General',
           symptomKey: 'Yellowing',
-          title: { en: 'Yellowing Leaves Remedy', bn: 'পাতা হলুদ হওয়া প্রতিকার', hi: 'पत्तियों का पीलापन उपचार' },
-          symptoms: { en: y.symptom, bn: y.symptom, hi: y.symptom },
-          cause: { en: y.cause, bn: y.cause, hi: y.cause },
-          management: { en: y.solution, bn: y.solution, hi: y.solution }
+          title: buildLangMap(t.title, 'Yellowing Leaves Remedy'),
+          symptoms: buildLangMap(t.symptoms, y.symptom),
+          cause: buildLangMap(t.cause, y.cause),
+          management: buildLangMap(t.management, y.solution)
         });
       }
 
       for (const [pestKey, data] of Object.entries(kbData.pest_management || {})) {
+        const t = dpTransMap[pestKey] || {};
         dpDocs.push({
           diseaseKey: pestKey,
           category: 'pest',
           cropKey: (data.target_crops || [])[0] || 'General',
           symptomKey: pestKey,
-          title: { en: pestKey.replace(/_/g, ' '), bn: pestKey.replace(/_/g, ' '), hi: pestKey.replace(/_/g, ' ') },
-          symptoms: { en: data.symptoms, bn: data.symptoms, hi: data.symptoms },
-          cause: { en: 'Insect Pest Attack', bn: 'কীটপতঙ্গের আক্রমণ', hi: 'कीट का हमला' },
-          management: { en: data.management, bn: data.management, hi: data.management }
+          title: buildLangMap(t.title, pestKey.replace(/_/g, ' ')),
+          symptoms: buildLangMap(t.symptoms, data.symptoms),
+          cause: buildLangMap(t.cause, 'Insect Pest Attack'),
+          management: buildLangMap(t.management, data.management)
         });
       }
 
       for (const [disKey, data] of Object.entries(kbData.disease_management || {})) {
+        const t = dpTransMap[disKey] || {};
         dpDocs.push({
           diseaseKey: disKey,
           category: 'disease',
           cropKey: disKey.split('_')[0] || 'General',
           symptomKey: disKey,
-          title: { en: disKey.replace(/_/g, ' '), bn: disKey.replace(/_/g, ' '), hi: disKey.replace(/_/g, ' ') },
-          symptoms: { en: data.symptoms, bn: data.symptoms, hi: data.symptoms },
-          cause: { en: data.cause || 'Fungal pathogen', bn: data.cause || 'ছত্রাকজনিত রোগ', hi: data.cause || 'कवक रोग' },
-          management: { en: data.management, bn: data.management, hi: data.management }
+          title: buildLangMap(t.title, disKey.replace(/_/g, ' ')),
+          symptoms: buildLangMap(t.symptoms, data.symptoms),
+          cause: buildLangMap(t.cause, data.cause || 'Fungal pathogen'),
+          management: buildLangMap(t.management, data.management)
         });
       }
 
@@ -136,11 +160,13 @@ async function seedDatabase() {
       // Seed Weather Advisory
       await WeatherAdvisory.deleteMany({});
       const weatherDocs = [];
+      const wTransMap = advTrans.weather_general || {};
       for (const [weatherKey, advText] of Object.entries(kbData.weather_general || {})) {
+        const t = wTransMap[weatherKey] || {};
         weatherDocs.push({
           weatherKey,
-          title: { en: weatherKey.replace(/_/g, ' ').toUpperCase(), bn: weatherKey.replace(/_/g, ' '), hi: weatherKey.replace(/_/g, ' ') },
-          advisory: { en: advText, bn: advText, hi: advText }
+          title: buildLangMap(t.title, weatherKey.replace(/_/g, ' ').toUpperCase()),
+          advisory: buildLangMap(t.advisory, advText)
         });
       }
       await WeatherAdvisory.insertMany(weatherDocs);

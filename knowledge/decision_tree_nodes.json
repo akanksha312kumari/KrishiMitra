@@ -283,7 +283,7 @@
     "options": [
       {
         "optionId": "sym_fruit_borer",
-        "text": { "en": "🐛 Bored Holes in Fruit / Shoot Borer", "bn": "🐛 ফল ও ডগা ছিদ্রকারী পোকা", "hi": "🐛 फल एवं तना छेदक कीट", "mr": "🐛 फळ पोखरणारी अळी", "pa": "<ctrl42> ਫ਼ਲ ਛੇਦਕ ਕੀੜਾ", "ta": "🐛 காய் துளைப்பான்", "te": "🐛 కాయ తొలిచే పురుగు" },
+        "text": { "en": "🐛 Bored Holes in Fruit / Shoot Borer", "bn": "🐛 ফল ও ডগা ছিদ্রকারী পোকা", "hi": "🐛 फल एवं तना छेदक कीट", "mr": "🐛 फळ पोखरणारी अळी", "pa": "🐛 ਫਲ ਛੇਦਕ ਕੀੜਾ", "ta": "🐛 காய் துளைப்பான்", "te": "🐛 కాయ తొలిచే పురుగు" },
         "nextNode": "advisory_fruit_borer",
         "filterKey": "diseaseKey",
         "filterValue": "Fruit_and_Shoot_Borer"
@@ -431,9 +431,9 @@
       "mr": "कोणता हंगाम?", "pa": "ਕਿਹੜਾ ਸੀਜ਼ਨ?", "ta": "பருவம் எது?", "te": "ఏ కాలం?"
     },
     "options": [
-      { "optionId": "loamy_k", "text": { "en": "🌧️ Kharif (Monsoon)", "bn": "🌧️ খরিফ (বর্ষা)", "hi": "🌧️ खरीफ" }, "nextNode": "advisory_crop_rec", "filterKey": "season", "filterValue": "Kharif" },
-      { "optionId": "loamy_r", "text": { "en": "❄️ Rabi (Winter)", "bn": "❄️ রবি (শীত)", "hi": "❄️ रबी" }, "nextNode": "advisory_crop_rec", "filterKey": "season", "filterValue": "Rabi" },
-      { "optionId": "loamy_z", "text": { "en": "☀️ Zaid (Summer)", "bn": "☀️ জায়েদ (গ্রীষ্ম)", "hi": "☀️ जायद" }, "nextNode": "advisory_crop_rec", "filterKey": "season", "filterValue": "Zaid" }
+      { "optionId": "loamy_k", "text": { "en": "🌧️ Kharif (Monsoon)", "bn": "🌧️ খরিফ (বর্ষা)", "hi": "🌧️ खरीफ (मानसून)", "mr": "🌧️ खरीप (पावसाळा)", "pa": "🌧️ ਖਰੀਫ (ਮਾਨਸੂਨ)", "ta": "🌧️ காரிஃப் (மழைக்காலம்)", "te": "🌧️ ఖరీఫ్ (వర్షాకాలం)" }, "nextNode": "advisory_crop_rec", "filterKey": "season", "filterValue": "Kharif" },
+      { "optionId": "loamy_r", "text": { "en": "❄️ Rabi (Winter)", "bn": "❄️ রবি (শীত)", "hi": "❄️ रबी (सर्दियां)", "mr": "❄️ रब्बी (हिवाळा)", "pa": "❄️ ਰਬੀ (ਸਰਦੀਆਂ)", "ta": "❄️ ரபி (குளிர்காலம்)", "te": "❄️ రబీ (శీతాకాలం)" }, "nextNode": "advisory_crop_rec", "filterKey": "season", "filterValue": "Rabi" },
+      { "optionId": "loamy_z", "text": { "en": "☀️ Zaid (Summer)", "bn": "☀️ জায়েদ (গ্রীষ্ম)", "hi": "☀️ जायद (गर्मी)", "mr": "☀️ उन्हाळी (जायद)", "pa": "☀️ ਜ਼ਾਇਦ (ਗਰਮੀਆਂ)", "ta": "☀️ சாயித் (கோடை)", "te": "☀️ జాయెద్ (వేసవి)" }, "nextNode": "advisory_crop_rec", "filterKey": "season", "filterValue": "Zaid" }
     ]
   },
   {
@@ -447,9 +447,9 @@
       "mr": "कोणता हंगाम?", "pa": "ਕਿਹੜਾ ਸੀਜ਼ਨ?", "ta": "பருவம் எது?", "te": "ఏ కాలం?"
     },
     "options": [
-      { "optionId": "alluvial_k", "text": { "en": "🌧️ Kharif (Monsoon)", "bn": "🌧️ খরিফ (বর্ষা)", "hi": "🌧️ खरीफ" }, "nextNode": "advisory_crop_rec", "filterKey": "season", "filterValue": "Kharif" },
-      { "optionId": "alluvial_r", "text": { "en": "❄️ Rabi (Winter)", "bn": "❄️ রবি (শীত)", "hi": "❄️ रबी" }, "nextNode": "advisory_crop_rec", "filterKey": "season", "filterValue": "Rabi" },
-      { "optionId": "alluvial_z", "text": { "en": "☀️ Zaid (Summer)", "bn": "☀️ জায়েদ (গ্রীষ্ম)", "hi": "☀️ जायद" }, "nextNode": "advisory_crop_rec", "filterKey": "season", "filterValue": "Zaid" }
+      { "optionId": "alluvial_k", "text": { "en": "🌧️ Kharif (Monsoon)", "bn": "🌧️ খরিফ (বর্ষা)", "hi": "🌧️ खरीफ (मानसून)", "mr": "🌧️ खरीप (पावसाळा)", "pa": "🌧️ ਖਰੀਫ (ਮਾਨਸੂਨ)", "ta": "🌧️ காரிஃப் (மழைக்காலம்)", "te": "🌧️ ఖరీఫ్ (వర్షాకాలం)" }, "nextNode": "advisory_crop_rec", "filterKey": "season", "filterValue": "Kharif" },
+      { "optionId": "alluvial_r", "text": { "en": "❄️ Rabi (Winter)", "bn": "❄️ রবি (শীত)", "hi": "❄️ रबी (सर्दियां)", "mr": "❄️ रब्बी (हिवाळा)", "pa": "❄️ ਰਬੀ (ਸਰਦੀਆਂ)", "ta": "❄️ ரபி (குளிர்காலம்)", "te": "❄️ రబీ (శీతాకాలం)" }, "nextNode": "advisory_crop_rec", "filterKey": "season", "filterValue": "Rabi" },
+      { "optionId": "alluvial_z", "text": { "en": "☀️ Zaid (Summer)", "bn": "☀️ জায়েদ (গ্রীষ্ম)", "hi": "☀️ जायद (गर्मी)", "mr": "☀️ उन्हाळी (जायद)", "pa": "☀️ ਜ਼ਾਇਦ (ਗਰਮੀਆਂ)", "ta": "☀️ சாயித் (கோடை)", "te": "☀️ జాయెద్ (వేసవి)" }, "nextNode": "advisory_crop_rec", "filterKey": "season", "filterValue": "Zaid" }
     ]
   },
   {
@@ -466,10 +466,10 @@
       "te": "ఎరువుల సలహా కోసం పంటను ఎంచుకోండి:"
     },
     "options": [
-      { "optionId": "fert_paddy", "text": { "en": "🌾 Paddy (Rice)", "bn": "🌾 ধান", "hi": "🌾 धान" }, "nextNode": "advisory_fertilizer_paddy", "filterKey": "cropKey", "filterValue": "Paddy" },
-      { "optionId": "fert_wheat", "text": { "en": "🌾 Wheat", "bn": "🌾 গম", "hi": "🌾 गेहूं" }, "nextNode": "advisory_fertilizer_wheat", "filterKey": "cropKey", "filterValue": "Wheat" },
-      { "optionId": "fert_potato", "text": { "en": "🥔 Potato", "bn": "🥔 আলু", "hi": "🥔 आलू" }, "nextNode": "advisory_fertilizer_potato", "filterKey": "cropKey", "filterValue": "Potato" },
-      { "optionId": "fert_mustard", "text": { "en": "🟡 Mustard", "bn": "🟡 সরিষা", "hi": "🟡 सरसों" }, "nextNode": "advisory_fertilizer_mustard", "filterKey": "cropKey", "filterValue": "Mustard" }
+      { "optionId": "fert_paddy", "text": { "en": "🌾 Paddy (Rice)", "bn": "🌾 ধান", "hi": "🌾 धान", "mr": "🌾 भात", "pa": "🌾 ਝੋਨਾ", "ta": "🌾 நெல்", "te": "🌾 వరి" }, "nextNode": "advisory_fertilizer_paddy", "filterKey": "cropKey", "filterValue": "Paddy" },
+      { "optionId": "fert_wheat", "text": { "en": "🌾 Wheat", "bn": "🌾 গম", "hi": "🌾 गेहूं", "mr": "🌾 गहू", "pa": "🌾 ਕਣਕ", "ta": "🌾 கோதுமை", "te": "🌾 గోధుమ" }, "nextNode": "advisory_fertilizer_wheat", "filterKey": "cropKey", "filterValue": "Wheat" },
+      { "optionId": "fert_potato", "text": { "en": "🥔 Potato", "bn": "🥔 আলু", "hi": "🥔 आलू", "mr": "🥔 बटाटा", "pa": "🥔 ਆਲੂ", "ta": "🥔 உருளைக்கிழங்கு", "te": "🥔 బంగాళాదుంప" }, "nextNode": "advisory_fertilizer_potato", "filterKey": "cropKey", "filterValue": "Potato" },
+      { "optionId": "fert_mustard", "text": { "en": "🟡 Mustard", "bn": "🟡 সরিষা", "hi": "🟡 सरसों", "mr": "🟡 मोहरी", "pa": "🟡 ਸਰ੍ਹੋਂ", "ta": "🟡 கடுகு", "te": "🟡 ఆవాలు" }, "nextNode": "advisory_fertilizer_mustard", "filterKey": "cropKey", "filterValue": "Mustard" }
     ]
   },
   {
@@ -486,11 +486,11 @@
       "te": "నీటిపారుదల సమయపట్టిక కోసం పంట:"
     },
     "options": [
-      { "optionId": "irr_paddy", "text": { "en": "🌾 Paddy (Rice)", "bn": "🌾 ধান", "hi": "🌾 धान" }, "nextNode": "advisory_irrigation_paddy", "filterKey": "cropKey", "filterValue": "Paddy" },
-      { "optionId": "irr_wheat", "text": { "en": "🌾 Wheat", "bn": "🌾 গম", "hi": "🌾 गेहूं" }, "nextNode": "advisory_irrigation_wheat", "filterKey": "cropKey", "filterValue": "Wheat" },
-      { "optionId": "irr_potato", "text": { "en": "🥔 Potato", "bn": "🥔 আলু", "hi": "🥔 आलू" }, "nextNode": "advisory_irrigation_potato", "filterKey": "cropKey", "filterValue": "Potato" },
-      { "optionId": "irr_mustard", "text": { "en": "🟡 Mustard", "bn": "🟡 সরিষা", "hi": "🟡 सरसों" }, "nextNode": "advisory_irrigation_mustard", "filterKey": "cropKey", "filterValue": "Mustard" },
-      { "optionId": "irr_veg", "text": { "en": "🥬 Vegetables", "bn": "🥬 শাকসবজি", "hi": "🥬 सब्जियां" }, "nextNode": "advisory_irrigation_veg", "filterKey": "cropKey", "filterValue": "General Vegetables" }
+      { "optionId": "irr_paddy", "text": { "en": "🌾 Paddy (Rice)", "bn": "🌾 ধান", "hi": "🌾 धान", "mr": "🌾 भात", "pa": "🌾 ਝੋਨਾ", "ta": "🌾 நெல்", "te": "🌾 వరి" }, "nextNode": "advisory_irrigation_paddy", "filterKey": "cropKey", "filterValue": "Paddy" },
+      { "optionId": "irr_wheat", "text": { "en": "🌾 Wheat", "bn": "🌾 গম", "hi": "🌾 गेहूं", "mr": "🌾 गहू", "pa": "🌾 ਕਣਕ", "ta": "🌾 கோதுமை", "te": "🌾 గోధుమ" }, "nextNode": "advisory_irrigation_wheat", "filterKey": "cropKey", "filterValue": "Wheat" },
+      { "optionId": "irr_potato", "text": { "en": "🥔 Potato", "bn": "🥔 আলু", "hi": "🥔 आलू", "mr": "🥔 बटाटा", "pa": "🥔 ਆਲੂ", "ta": "🥔 உருளைக்கிழங்கு", "te": "🥔 బంగాళాదుంప" }, "nextNode": "advisory_irrigation_potato", "filterKey": "cropKey", "filterValue": "Potato" },
+      { "optionId": "irr_mustard", "text": { "en": "🟡 Mustard", "bn": "🟡 সরিষা", "hi": "🟡 सरसों", "mr": "🟡 मोहरी", "pa": "🟡 ਸਰ੍ਹੋਂ", "ta": "🟡 கடுகு", "te": "🟡 ఆవాలు" }, "nextNode": "advisory_irrigation_mustard", "filterKey": "cropKey", "filterValue": "Mustard" },
+      { "optionId": "irr_veg", "text": { "en": "🥬 Vegetables", "bn": "🥬 শাকসবজি", "hi": "🥬 सब्जियां", "mr": "🥬 भाज्या", "pa": "🥬 ਸਬਜ਼ੀਆਂ", "ta": "🥬 காய்கறிகள்", "te": "🥬 కూరగాయలు" }, "nextNode": "advisory_irrigation_veg", "filterKey": "cropKey", "filterValue": "General Vegetables" }
     ]
   },
   {
@@ -507,10 +507,10 @@
       "te": "వాతావరణ పరిస్థితిని ఎంచుకోండి:"
     },
     "options": [
-      { "optionId": "w_rain", "text": { "en": "🌧️ Heavy Rain Forecast", "bn": "🌧️ ভারী বৃষ্টির পূর্বাভাস", "hi": "🌧️ भारी बारिश का पूर्वानुमान" }, "nextNode": "advisory_weather_rain", "filterKey": "weatherKey", "filterValue": "rain_advisory" },
-      { "optionId": "w_fog", "text": { "en": "🌫️ Dense Fog & Frost", "bn": "🌫️ ঘন কুয়াশা ও তুষারপাত", "hi": "🌫️ घना कोहरा एवं पाला" }, "nextNode": "advisory_weather_fog", "filterKey": "weatherKey", "filterValue": "fog_frost_advisory" },
-      { "optionId": "w_heat", "text": { "en": "☀️ Extreme Heatwave", "bn": "☀️ তীব্র দাবাদাহ / তীব্র গরম", "hi": "☀️ अत्यधिक भीषण गर्मी / लू" }, "nextNode": "advisory_weather_heatwave", "filterKey": "weatherKey", "filterValue": "heatwave_advisory" },
-      { "optionId": "w_storm", "text": { "en": "🌩️ Storm / Cyclone Alert", "bn": "🌩️ ঝড় ও ঘূর্ণিঝড় সতর্কতা", "hi": "🌩️ तूफान एवं चक्रवात चेतावनी" }, "nextNode": "advisory_weather_storm", "filterKey": "weatherKey", "filterValue": "storm_cyclone_advisory" }
+      { "optionId": "w_rain", "text": { "en": "🌧️ Heavy Rain Forecast", "bn": "🌧️ ভারী বৃষ্টির পূর্বাভাস", "hi": "🌧️ भारी बारिश का पूर्वानुमान", "mr": "🌧️ मुसळधार पावसाचा अंदाज", "pa": "🌧️ ਭਾਰੀ ਮੀਂਹ ਦੀ ਭਵਿੱਖਬਾਣੀ", "ta": "🌧️ கனமழை முன்னறிவிப்பு", "te": "🌧️ భారీ వర్ష సూచన" }, "nextNode": "advisory_weather_rain", "filterKey": "weatherKey", "filterValue": "rain_advisory" },
+      { "optionId": "w_fog", "text": { "en": "🌫️ Dense Fog & Frost", "bn": "🌫️ ঘন কুয়াশা ও তুষারপাত", "hi": "🌫️ घना कोहरा एवं पाला", "mr": "🌫️ दाट धुके आणि दव", "pa": "🌫️ ਸੰਘਣੀ ਧੁੰਦ ਅਤੇ ਕੋਰਾ", "ta": "🌫️ அடர் பனி மற்றும் உறைபனி", "te": "🌫️ దట్టమైన పొగమంచు మరియు మంచు" }, "nextNode": "advisory_weather_fog", "filterKey": "weatherKey", "filterValue": "fog_frost_advisory" },
+      { "optionId": "w_heat", "text": { "en": "☀️ Extreme Heatwave", "bn": "☀️ তীব্র দাবাদাহ / তীব্র গরম", "hi": "☀️ अत्यधिक भीषण गर्मी / लू", "mr": "☀️ तीव्र उष्णतेची लाट", "pa": "☀️ ਤੇਜ਼ ਗਰਮੀ ਅਤੇ ਲੂ", "ta": "☀️ கடும் வெப்ப அலை", "te": "☀️ తీవ్ర వడగాలులు" }, "nextNode": "advisory_weather_heatwave", "filterKey": "weatherKey", "filterValue": "heatwave_advisory" },
+      { "optionId": "w_storm", "text": { "en": "🌩️ Storm / Cyclone Alert", "bn": "🌩️ ঝড় ও ঘূর্ণিঝড় সতর্কতা", "hi": "🌩️ तूफान एवं चक्रवात चेतावनी", "mr": "🌩️ वादळ / चक्रीवादळ सूचना", "pa": "🌩️ ਤੂਫ਼ਾਨ / ਚੱਕਰਵਾਤ ਚੇਤਾਵਨੀ", "ta": "🌩️ புயல் எச்சரிக்கை", "te": "🌩️ తుఫాను హెచ్చరిక" }, "nextNode": "advisory_weather_storm", "filterKey": "weatherKey", "filterValue": "storm_cyclone_advisory" }
     ]
   },
   {

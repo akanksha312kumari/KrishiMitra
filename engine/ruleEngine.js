@@ -4,30 +4,31 @@ const DecisionNode = require('../models/DecisionNode');
 const { CropRecommendation, Irrigation, Fertilizer, DiseasePest, WeatherAdvisory } = require('../models/Knowledge');
 const { getIsConnected } = require('../config/db');
 
-// In-Memory Fallback Cache loaded from JSON files
+// In-Memory Fallback & Translation Cache loaded from JSON files
 let fallbackNodes = [];
 let fallbackKB = {};
 let fallbackTranslations = {};
+let advisoryTranslations = {};
 
-try {
-  const nodesPath = path.join(__dirname, '..', 'knowledge', 'decision_tree_nodes.json');
-  if (fs.existsSync(nodesPath)) {
-    fallbackNodes = JSON.parse(fs.readFileSync(nodesPath, 'utf8'));
+function loadJsonSafe(filePath, defaultVal) {
+  try {
+    if (fs.existsSync(filePath)) {
+      return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    }
+  } catch (e) {
+    console.warn(`[RuleEngine Warning] Could not load ${path.basename(filePath)}:`, e.message);
   }
-  const kbPath = path.join(__dirname, '..', 'knowledge', 'knowledge_base.json');
-  if (fs.existsSync(kbPath)) {
-    fallbackKB = JSON.parse(fs.readFileSync(kbPath, 'utf8'));
-  }
-  const transPath = path.join(__dirname, '..', 'knowledge', 'translations.json');
-  if (fs.existsSync(transPath)) {
-    fallbackTranslations = JSON.parse(fs.readFileSync(transPath, 'utf8'));
-  }
-} catch (e) {
-  console.warn('[RuleEngine Warning] Could not load fallback JSON files:', e.message);
+  return defaultVal;
 }
 
+const knowledgeDir = path.join(__dirname, '..', 'knowledge');
+fallbackNodes = loadJsonSafe(path.join(knowledgeDir, 'decision_tree_nodes.json'), []);
+fallbackKB = loadJsonSafe(path.join(knowledgeDir, 'knowledge_base.json'), {});
+fallbackTranslations = loadJsonSafe(path.join(knowledgeDir, 'translations.json'), {});
+advisoryTranslations = loadJsonSafe(path.join(knowledgeDir, 'advisory_translations.json'), {});
+
 // ==========================================
-// Multilingual Advisory Dictionaries
+// Multilingual Advisory Dictionaries (en, bn, hi, mr, pa, ta, te)
 // ==========================================
 
 const ADVISORY_LABELS = {
@@ -90,131 +91,144 @@ const ADVISORY_LABELS = {
     weatherTitle: (title) => `🌦️ मौसम चेतावनी: ${title}`,
     precautionaryMeasures: "किसानों के लिए आवश्यक सावधानियां",
     generalGuidance: "मानक कृषि दिशानिर्देश लागू होते हैं। कृपया उचित मिट्टी परीक्षण और फसल की निगरानी सुनिश्चित करें।"
+  },
+  mr: {
+    cropRecTitle: (soil, season) => `🌱 शिफारस केलेली पिके (${soil} - ${season} हंगाम)`,
+    recommendedCrops: "शिफारस केलेली पिके",
+    agronomicDetails: "कृषी तपशील",
+    diseaseTitle: (title) => `🐛 रोग व कीड निदान सल्ला: ${title}`,
+    symptoms: "लक्षणे",
+    cause: "कारण",
+    treatmentPlan: "उपचार आणि व्यवस्थापन योजना",
+    fertTitle: (crop) => `🧪 ${crop} पिकासाठी खत वेळापत्रक`,
+    npkRatio: "शिफारस केलेले NPK प्रमाण",
+    appTiming: "खत देण्याची वेळ",
+    organicAlt: "सेंद्रिय खत पर्याय",
+    irrTitle: (crop) => `💧 ${crop} पिकासाठी सिंचन वेळापत्रक`,
+    waterSchedule: "पाण्याचे वेळापत्रक",
+    criticalStages: "सिंचनाच्या महत्त्वाच्या अवस्था",
+    waterSaving: "पाणी बचतीचा उत्तम उपाय",
+    weatherTitle: (title) => `🌦️ हवामान सल्ला: ${title}`,
+    precautionaryMeasures: "शेतकऱ्यांसाठी खबरदारीचे उपाय",
+    generalGuidance: "मानक कृषी मार्गदर्शक तत्त्वे लागू आहेत. कृपया माती परीक्षण आणि पिकाची नियमित तपासणी करा."
+  },
+  pa: {
+    cropRecTitle: (soil, season) => `🌱 ਸਿਫਾਰਸ਼ ਕੀਤੀਆਂ ਫਸਲਾਂ (${soil} - ${season} ਸੀਜ਼ਨ)`,
+    recommendedCrops: "ਸਿਫਾਰਸ਼ ਕੀਤੀਆਂ ਫਸਲਾਂ",
+    agronomicDetails: "ਖੇਤੀਬਾੜੀ ਵੇਰਵੇ",
+    diseaseTitle: (title) => `🐛 ਰੋਗ ਅਤੇ ਕੀੜੇ ਨਿਦਾਨ ਸਲਾਹ: ${title}`,
+    symptoms: "ਲੱਛਣ",
+    cause: "ਕਾਰਨ",
+    treatmentPlan: "ਇਲਾਜ ਅਤੇ ਪ੍ਰਬੰਧਨ ਯੋਜਨਾ",
+    fertTitle: (crop) => `🧪 ${crop} ਲਈ ਖਾਦ ਸ਼ਡਿਊਲ`,
+    npkRatio: "ਸਿਫਾਰਸ਼ ਕੀਤੀ NPK ਮਾਤਰਾ",
+    appTiming: "ਖਾਦ ਪਾਉਣ ਦਾ ਸਮਾਂ",
+    organicAlt: "ਜੈਵਿਕ ਖਾਦ ਵਿਕਲਪ",
+    irrTitle: (crop) => `💧 ${crop} ਲਈ ਸਿੰਚਾਈ ਸ਼ਡਿਊਲ`,
+    waterSchedule: "ਸਿੰਚਾਈ ਸਮਾਂ-ਸਾਰਣੀ",
+    criticalStages: "ਸਿੰਚਾਈ ਦੀਆਂ ਮਹੱਤਵਪੂਰਨ ਅਵਸਥਾਵਾਂ",
+    waterSaving: "ਪਾਣੀ ਬਚਾਉਣ ਦਾ ਤਰੀਕਾ",
+    weatherTitle: (title) => `🌦️ ਮੌਸਮ ਸਲਾਹ: ${title}`,
+    precautionaryMeasures: "ਕਿਸਾਨਾਂ ਲਈ ਸਾਵਧਾਨੀਆਂ",
+    generalGuidance: "ਮਿਆਰੀ ਖੇਤੀਬਾੜੀ ਦਿਸ਼ਾ-ਨਿਰਦੇਸ਼ ਲਾਗੂ ਹੁੰਦੇ ਹਨ। ਕਿਰਪਾ ਕਰਕੇ ਮਿੱਟੀ ਦੀ ਜਾਂਚ ਅਤੇ ਫਸਲ ਦੀ ਨਿਗਰਾਨੀ ਯਕੀਨੀ ਬਣਾਓ।"
+  },
+  ta: {
+    cropRecTitle: (soil, season) => `🌱 பரிந்துரைக்கப்பட்ட பயிர்கள் (${soil} - ${season} பருவம்)`,
+    recommendedCrops: "பரிந்துரைக்கப்பட்ட பயிர்கள்",
+    agronomicDetails: "வேளாண் விவரங்கள்",
+    diseaseTitle: (title) => `🐛 நோய் மற்றும் பூச்சி ஆலோசனை: ${title}`,
+    symptoms: "அறிகுறிகள்",
+    cause: "காரணம்",
+    treatmentPlan: "சிகிச்சை மற்றும் மேலாண்மை திட்டம்",
+    fertTitle: (crop) => `🧪 ${crop} பயிருக்கான உர அட்டவணை`,
+    npkRatio: "பரிந்துரைக்கப்பட்ட NPK அளவு",
+    appTiming: "உரம் இடும் நேரம்",
+    organicAlt: "இயற்கை உர மாற்று",
+    irrTitle: (crop) => `💧 ${crop} பயிருக்கான பாசன அட்டவணை`,
+    waterSchedule: "நீர்ப்பாசன அட்டவணை",
+    criticalStages: "முக்கிய பாசன நிலைகள்",
+    waterSaving: "சிறந்த நீர் சேமிப்பு முறை",
+    weatherTitle: (title) => `🌦️ வானிலை ஆலோசனை: ${title}`,
+    precautionaryMeasures: "விவசாயிகளுக்கான முன்னெச்சரிக்கை நடவடிக்கைகள்",
+    generalGuidance: "நிலையான வேளாண் வழிகாட்டுதல்கள் பொருந்தும். மண் பரிசோதனை மற்றும் பயிர் கண்காணிப்பை உறுதி செய்யவும்."
+  },
+  te: {
+    cropRecTitle: (soil, season) => `🌱 సిఫార్సు చేసిన పంటలు (${soil} - ${season} కాలం)`,
+    recommendedCrops: "సిఫార్సు చేసిన పంటలు",
+    agronomicDetails: "వ్యవసాయ వివరాలు",
+    diseaseTitle: (title) => `🐛 తెగులు మరియు పురుగుల సలహా: ${title}`,
+    symptoms: "లక్షణాలు",
+    cause: "కారణం",
+    treatmentPlan: "చికిత్స మరియు నివారణ చర్యలు",
+    fertTitle: (crop) => `🧪 ${crop} పంటకు ఎరువుల షెడ్యూల్`,
+    npkRatio: "సిఫార్సు చేసిన NPK నిష్పత్తి",
+    appTiming: "ఎరువులు వేసే సమయం",
+    organicAlt: "సేంద్రీయ ఎరువు ప్రత్యామ్నాయం",
+    irrTitle: (crop) => `💧 ${crop} పంటకు నీటిపారుదల షెడ్యూల్`,
+    waterSchedule: "నీటిపారుదల పట్టిక",
+    criticalStages: "కీలక నీటిపారుదల దశలు",
+    waterSaving: "ఉత్తమ నీటి ఆదా పద్ధతి",
+    weatherTitle: (title) => `🌦️ వాతావరణ సలహా: ${title}`,
+    precautionaryMeasures: "రైతులకు ముందస్తు జాగ్రత్తలు",
+    generalGuidance: "ప్రామాణిక వ్యవసాయ మార్గదర్శకాలు వర్తిస్తాయి. దయచేసి సరైన మట్టి పరీక్ష మరియు పంట పర్యవేక్షణ చేయండి."
   }
 };
 
 const SOIL_NAMES = {
-  clay: { en: "Clay Soil", bn: "কাদা মাটি", hi: "चिकनी मिट्टी" },
-  sandy: { en: "Sandy Soil", bn: "বেলে মাটি", hi: "बलुई मिट्टी" },
-  loamy: { en: "Loamy Soil", bn: "দোআঁশ মাটি", hi: "दोमट मिट्टी" },
-  alluvial: { en: "Alluvial Soil", bn: "পলি মাটি", hi: "जलोढ़ मिट्टी" }
+  clay: { en: "Clay Soil", bn: "কাদা মাটি", hi: "चिकनी मिट्टी", mr: "चिकण माती", pa: "ਚਿਕਣੀ ਮਿੱਟੀ", ta: "களிமண்", te: "బంకమన్ను నేల" },
+  sandy: { en: "Sandy Soil", bn: "বেলে মাটি", hi: "बलुई मिट्टी", mr: "वाळूमय माती", pa: "ਰੇਤਲੀ ਮਿੱਟੀ", ta: "மணல் மண்", te: "ఇసుక నేల" },
+  loamy: { en: "Loamy Soil", bn: "দোআঁশ মাটি", hi: "दोमट मिट्टी", mr: "दुमट माती", pa: "ਦੋਮਟ ਮਿੱਟੀ", ta: "வண்டல் கலந்த தோட்ட மண்", te: "ఒండ్రు నేల" },
+  alluvial: { en: "Alluvial Soil", bn: "পলি মাটি", hi: "जलोढ़ मिट्टी", mr: "गाळाची माती", pa: "ਜਲੋੜ ਮਿੱਟੀ", ta: "ஆற்று வண்டல் மண்", te: "నది ఒండ్రు నేల" }
 };
 
 const SEASON_NAMES = {
-  kharif: { en: "Kharif", bn: "খরিফ (বর্ষাকাল)", hi: "खरीफ" },
-  rabi: { en: "Rabi", bn: "রবি (শীতকাল)", hi: "रबी" },
-  zaid: { en: "Zaid", bn: "জায়েদ (গ্রীষ্মকাল)", hi: "जायद" }
+  kharif: { en: "Kharif", bn: "খরিফ (বর্ষাকাল)", hi: "खरीफ", mr: "खरीप", pa: "ਸਾਉਣੀ (ਖਰੀਫ)", ta: "காரிஃப்", te: "ఖరీఫ్" },
+  rabi: { en: "Rabi", bn: "রবি (শীতকাল)", hi: "रबी", mr: "रब्बी", pa: "ਹਾੜ੍ਹੀ (ਰਬੀ)", ta: "ரபி", te: "రబీ" },
+  zaid: { en: "Zaid", bn: "জায়েদ (গ্রীষ্মকাল)", hi: "जायद", mr: "उन्हाळी (जायद)", pa: "ਜ਼ਾਇਦ", ta: "சாயித்", te: "జాయెద్" }
 };
 
 const CROP_TRANSLATIONS = {
-  "Paddy (Rice)": { bn: "ধান (চাল)", hi: "धान (चावल)" },
-  "Paddy Rice": { bn: "ধান", hi: "धान" },
-  "Paddy": { bn: "ধান", hi: "धान" },
-  "Rice": { bn: "ধান", hi: "धान" },
-  "Jute": { bn: "পাট", hi: "जूट" },
-  "Sugarcane": { bn: "আখ", hi: "गन्ना" },
-  "Wheat": { bn: "গম", hi: "गेहूं" },
-  "Gram (Chickpea)": { bn: "ছোলা / বুট", hi: "चना" },
-  "Gram": { bn: "ছোলা", hi: "चना" },
-  "Mustard": { bn: "সরিষা", hi: "सरसों" },
-  "Summer Paddy": { bn: "আউশ / গ্রীষ্মকালীন ধান", hi: "गर्मी का धान" },
-  "Moong Dal": { bn: "মুগ ডাল", hi: "मूंग दाल" },
-  "Sesame": { bn: "তিল", hi: "तिल" },
-  "Groundnut": { bn: "চিনাবাদাম", hi: "मूंगफली" },
-  "Maize (Corn)": { bn: "ভুট্টা", hi: "मक्का" },
-  "Maize": { bn: "ভুট্টা", hi: "मक्का" },
-  "Pearl Millet (Bajra)": { bn: "বাজরা", hi: "बाजरा" },
-  "Barley": { bn: "বার্লি / যব", hi: "जौ" },
-  "Potato (with heavy organic manure)": { bn: "আলু (প্রচুর জৈব সার সহ)", hi: "आलू (भरपूर जैविक खाद के साथ)" },
-  "Potato": { bn: "আলু", hi: "आलू" },
-  "Watermelon": { bn: "তরমুজ", hi: "तरबूज" },
-  "Muskmelon": { bn: "বাঙ্গি / ফুটি", hi: "खरबूजा" },
-  "Cucumber": { bn: "শসা", hi: "खीरा" },
-  "Cotton": { bn: "তুলা", hi: "कपास" },
-  "Vegetables (Tomato, Brinjal)": { bn: "শাকসবজি (টমেটো, বেগুন)", hi: "सब्जियां (टमाटर, बैंगन)" },
-  "Vegetables (Tomato/Brinjal/Chilli)": { bn: "শাকসবজি (টমেটো/বেগুন/মরিচ)", hi: "सब्जियां (टमाटर/बैंगन/मिर्च)" },
-  "Vegetables (Cabbage, Cauliflower)": { bn: "শীতকালীন সবজি (বাঁধাকপি, ফুলকপি)", hi: "सब्जियां (पत्तागोभी, फूलगोभी)" },
-  "Vegetables": { bn: "শাকসবজি", hi: "सब्जियां" },
-  "Lentils": { bn: "মসুর ডাল", hi: "मसूर दाल" },
-  "Okra (Ladyfinger)": { bn: "ঢেঁড়শ", hi: "भिंडी" },
-  "Cowpea": { bn: "বরবটি", hi: "लोबिया" },
-  "Sunflower": { bn: "সূর্যমুখী", hi: "सूरजमुखी" },
-  "Pulse crops": { bn: "ডাল শস্য", hi: "दलहन फसलें" },
-  "Summer Vegetables": { bn: "গ্রীষ্মকালীন শাকসবজি", hi: "ग्रीष्मकालीन सब्जियां" }
+  "Paddy (Rice)": { bn: "ধান (চাল)", hi: "धान (चावल)", mr: "भात", pa: "ਝੋਨਾ", ta: "நெல்", te: "వరి" },
+  "Paddy Rice": { bn: "ধান", hi: "धान", mr: "भात", pa: "ਝੋਨਾ", ta: "நெல்", te: "వరి" },
+  "Paddy": { bn: "ধান", hi: "धान", mr: "भात", pa: "ਝੋਨਾ", ta: "நெல்", te: "వరి" },
+  "Rice": { bn: "ধান", hi: "धान", mr: "भात", pa: "ਝੋਨਾ", ta: "நெல்", te: "వరి" },
+  "Jute": { bn: "পাট", hi: "जूट", mr: "ताग", pa: "ਪਟਸਨ", ta: "சணல்", te: "జనపనార" },
+  "Sugarcane": { bn: "আখ", hi: "गन्ना", mr: "ऊस", pa: "ਗੰਨਾ", ta: "கரும்பு", te: "చెరకు" },
+  "Wheat": { bn: "গম", hi: "गेहूं", mr: "गहू", pa: "ਕਣਕ", ta: "கோதுமை", te: "గోధుమ" },
+  "Gram (Chickpea)": { bn: "ছোলা / বুট", hi: "चना", mr: "हरभरा", pa: "ਛੋਲੇ", ta: "கொண்டைக்கடலை", te: "శనగ" },
+  "Gram": { bn: "ছোলা", hi: "चना", mr: "हरभरा", pa: "ਛੋਲੇ", ta: "கொண்டைக்கடலை", te: "శనగ" },
+  "Mustard": { bn: "সরিষা", hi: "सरसों", mr: "मोहरी", pa: "ਸਰ੍ਹੋਂ", ta: "கடுகு", te: "ఆవాలు" },
+  "Summer Paddy": { bn: "আউশ / গ্রীষ্মকালীন ধান", hi: "गर्मी का धान", mr: "उन्हाळी भात", pa: "ਗਰਮੀ ਦਾ ਝੋਨਾ", ta: "கோடை நெல்", te: "వేసవి వరి" },
+  "Moong Dal": { bn: "মুগ ডাল", hi: "मूंग दाल", mr: "मूग", pa: "ਮੂੰਗੀ", ta: "பாசிப்பயறு", te: "పెసర" },
+  "Sesame": { bn: "তিল", hi: "तिल", mr: "तीळ", pa: "ਤਿਲ", ta: "எள்", te: "నువ్వులు" },
+  "Groundnut": { bn: "চিনাবাদাম", hi: "मूंगफली", mr: "भुईमूग", pa: "ਮੂੰਗਫਲੀ", ta: "நிலக்கடலை", te: "వేరుశనగ" },
+  "Maize (Corn)": { bn: "ভুট্টা", hi: "मक्का", mr: "मका", pa: "ਮੱਕੀ", ta: "மக்காச்சோளம்", te: "మొక్కజొన్న" },
+  "Maize": { bn: "ভুট্টা", hi: "मक्का", mr: "मका", pa: "ਮੱਕੀ", ta: "மக்காச்சோளம்", te: "మొక్కజొన్న" },
+  "Pearl Millet (Bajra)": { bn: "বাজরা", hi: "बाजरा", mr: "बाजरी", pa: "ਬਾਜਰਾ", ta: "கம்பு", te: "సజ్జ" },
+  "Barley": { bn: "বার্লি / যব", hi: "जौ", mr: "जव", pa: "ਜੌਂ", ta: "பார்லி", te: "బార్లీ" },
+  "Potato (with heavy organic manure)": { bn: "আলু (প্রচুর জৈব সার সহ)", hi: "आलू (भरपूर जैविक खाद के साथ)", mr: "बटाटा (भरपूर सेंद्रिय खतासह)", pa: "ਆਲੂ (ਭਰਪੂਰ ਜੈਵਿਕ ਖਾਦ ਸਮੇਤ)", ta: "உருளைக்கிழங்கு (அதிக இயற்கை உரத்துடன்)", te: "బంగాళాదుంప (అధిక సేంద్రీయ ఎరువుతో)" },
+  "Potato": { bn: "আলু", hi: "आलू", mr: "बटाटा", pa: "ਆਲੂ", ta: "உருளைக்கிழங்கு", te: "బంగాళాదుంప" },
+  "Watermelon": { bn: "তরমুজ", hi: "तरबूज", mr: "कलिंगड", pa: "ਤਰਬੂਜ", ta: "தர்பூசணி", te: "పుచ్చకాయ" },
+  "Muskmelon": { bn: "বাঙ্গি / ফুটি", hi: "खरबूजा", mr: "खरबूज", pa: "ਖਰਬੂਜਾ", ta: "முலாம்பழம்", te: "ఖర్బూజా" },
+  "Cucumber": { bn: "শসা", hi: "खीरा", mr: "काकडी", pa: "ਖੀਰਾ", ta: "வெள்ளரி", te: "దోసకాయ" },
+  "Cotton": { bn: "তুলা", hi: "कपास", mr: "कापूस", pa: "ਕਪਾਹ", ta: "பருத்தி", te: "పత్తి" },
+  "Vegetables (Tomato, Brinjal)": { bn: "শাকসবজি (টমেটো, বেগুন)", hi: "सब्जियां (टमाटर, बैंगन)", mr: "भाज्या (टोमॅटो, वांगी)", pa: "ਸਬਜ਼ੀਆਂ (ਟਮਾਟਰ, ਬੈਂਗਣ)", ta: "காய்கறிகள் (தக்காளி, கத்திரி)", te: "కూరగాయలు (టమాటా, వంకాయ)" },
+  "Vegetables (Tomato/Brinjal/Chilli)": { bn: "শাকসবজি (টমেটো/বেগুন/মরিচ)", hi: "सब्जियां (टमाटर/बैंगन/मिर्च)", mr: "भाज्या (टोमॅटो/वांगी/मिरची)", pa: "ਸਬਜ਼ੀਆਂ (ਟਮਾਟਰ/ਬੈਂਗਣ/ਮਿਰਚ)", ta: "காய்கறிகள் (தக்காளி/கத்திரி/மிளகாய்)", te: "కూరగాయలు (టమాటా/వంకాయ/మిరప)" },
+  "Vegetables (Cabbage, Cauliflower)": { bn: "শীতকালীন সবজি (বাঁধাকপি, ফুলকপি)", hi: "सब्जियां (पत्तागोभी, फूलगोभी)", mr: "भाज्या (कोबी, फ्लॉवर)", pa: "ਸਬਜ਼ੀਆਂ (ਬੰਦਗੋਭੀ, ਫੁੱਲਗੋਭੀ)", ta: "காய்கறிகள் (முட்டைக்கோஸ், காலிஃபிளவர்)", te: "కూరగాయలు (క్యాబేజీ, కాలిఫ్లవర్)" },
+  "General Vegetables": { bn: "শাকসবজি", hi: "सब्जियां", mr: "भाज्या", pa: "ਸਬਜ਼ੀਆਂ", ta: "காய்கறிகள்", te: "కూరగాయలు" },
+  "Vegetables": { bn: "শাকসবজি", hi: "सब्जियां", mr: "भाज्या", pa: "ਸਬਜ਼ੀਆਂ", ta: "காய்கறிகள்", te: "కూరగాయలు" },
+  "Lentils": { bn: "মসুর ডাল", hi: "मसूर दाल", mr: "मसूर", pa: "ਮਸਰ", ta: "மைசூர் பருப்பு", te: "కంది/మసూర్ పప్పు" },
+  "Okra (Ladyfinger)": { bn: "ঢেঁড়শ", hi: "भिंडी", mr: "भेंडी", pa: "ਭਿੰਡੀ", ta: "வெண்டைக்காய்", te: "బెండకాయ" },
+  "Cowpea": { bn: "বরবটি", hi: "लोबिया", mr: "चवळी", pa: "ਲੋਬੀਆ", ta: "காராமணி", te: "అలసందలు" },
+  "Sunflower": { bn: "সূর্যমুখী", hi: "सूरजमुखी", mr: "सूर्यफूल", pa: "ਸੂਰਜਮੁਖੀ", ta: "சூரியகாந்தி", te: "పొద్దుతిరుగుడు" },
+  "Pulse crops": { bn: "ডাল শস্য", hi: "दलहन फसलें", mr: "कडधान्ये", pa: "ਦਾਲਾਂ", ta: "பயறு வகைகள்", te: "పప్పు ధాన్యాలు" },
+  "Summer Vegetables": { bn: "গ্রীষ্মকালীন শাকসবজি", hi: "ग्रीष्मकालीन सब्जियां", mr: "उन्हाळी भाज्या", pa: "ਗਰਮੀਆਂ ਦੀਆਂ ਸਬਜ਼ੀਆਂ", ta: "கோடைக் காய்கறிகள்", te: "వేసవి కూరగాయలు" }
 };
 
-const CROP_REC_DETAILS = {
-  clay: {
-    Kharif: {
-      en: "Clay soil holds water extremely well, making it ideal for water-intensive Kharif crops like Paddy Rice and Jute.",
-      bn: "কাদা মাটির জল ধারণক্ষমতা অত্যন্ত বেশি, যা ধান ও পাটের মতো খরিফ ফসলের চাষের জন্য অত্যন্ত আদর্শ।",
-      hi: "चिकनी मिट्टी में जल धारण क्षमता बहुत अच्छी होती है, जो धान और जूट जैसी खरीफ फसलों के लिए सर्वोत्तम है।"
-    },
-    Rabi: {
-      en: "Clay soil retains winter residual moisture well for Wheat and Gram cultivation.",
-      bn: "কাদা মাটি শীতকালে মাটির আর্দ্রতা ধরে রাখে, যা গম ও ছোলা চাষের জন্য অত্যন্ত উপযোগী।",
-      hi: "चिकनी मिट्टी सर्दियों में नमी बनाए रखती है, जो गेहूं और चना की खेती के लिए उत्तम है।"
-    },
-    Zaid: {
-      en: "Ensure proper irrigation schedule as dry clay soil can crack in extreme summer.",
-      bn: "গ্রীষ্মকালে কাদা মাটি ফেটে যেতে পারে, তাই আউশ ধান ও তিলের জন্য নিয়মিত সেচ নিশ্চিত করুন।",
-      hi: "गर्मियों में चिकनी मिट्टी में दरारें पड़ सकती हैं, इसलिए उचित सिंचाई व्यवस्था सुनिश्चित करें।"
-    }
-  },
-  sandy: {
-    Kharif: {
-      en: "Sandy soil drains fast; ideal for root crops like Groundnut and drought-hardy millets.",
-      bn: "বেলে মাটিতে দ্রুত জল নিষ্কাশন ঘটে; এটি চিনাবাদাম এবং ভুট্টা ও বাজরার মতো খরা-সহনশীল ফসলের জন্য আদর্শ।",
-      hi: "बलुई मिट्टी में जल निकासी तेज होती है; यह मूंगफली और बाजरा जैसी फसलों के लिए उपयुक्त है।"
-    },
-    Rabi: {
-      en: "Mustard thrives in sandy loam soil with moderate irrigation.",
-      bn: "পরিমিত সেচের ব্যবস্থা থাকলে বেলে দোআঁশ মাটিতে সরিষা ও বার্লি খুব ভালো জন্মায়।",
-      hi: "मध्यम सिंचाई के साथ बलुई दोमट मिट्टी में सरसों बहुत अच्छी तरह फलती-फूलती है।"
-    },
-    Zaid: {
-      en: "Cucurbits and melons perform exceptionally well in sandy riverbed soils during summer.",
-      bn: "গ্রীষ্মকালে চরের বেলে মাটিতে তরমুজ, বাঙ্গি ও শসা জাতীয় ফল অত্যন্ত লাভজনক ও ভালো ফলন দেয়।",
-      hi: "गर्मियों में नदी के कछार वाली रेतीली मिट्टी में तरबूज, खरबूजा और खीरा बहुत बढ़िया पैदावार देते हैं।"
-    }
-  },
-  loamy: {
-    Kharif: {
-      en: "Loamy soil is the most versatile soil with rich fertility and balanced aeration.",
-      bn: "দোআঁশ মাটি সবচেয়ে উর্বর ও আদর্শ মাটি, যাতে সঠিক বায়ু চলাচল ও পুষ্টি থাকে এবং ধান ও সবজির দারুণ ফলন হয়।",
-      hi: "दोमट मिट्टी सबसे उपजाऊ मानी जाती है, जिसमें उचित वायु संचार होता है और धान व मक्के की उत्कृष्ट पैदावार होती है।"
-    },
-    Rabi: {
-      en: "Highly suitable for bumper wheat and potato production.",
-      bn: "দোআঁশ মাটিতে গম, আলু ও সরিষার বাম্পার ফলন হয় এবং মাটির উর্বরতা দীর্ঘদিন অক্ষুণ্ণ থাকে।",
-      hi: "गेहूं, आलू और सरसों की बंपर पैदावार के लिए दोमट मिट्टी सबसे उपयुक्त है।"
-    },
-    Zaid: {
-      en: "Provides continuous moisture retention for fast-growing summer vegetables.",
-      bn: "শসা, ঢেঁড়শ ও বরবটির মতো দ্রুত বর্ধনশীল গ্রীষ্মকালীন শাকসবজির জন্য চমৎকার আর্দ্রতা বজায় রাখে।",
-      hi: "खीरा, भिंडी और सब्जियों के लिए आवश्यक नमी बनाए रखती है।"
-    }
-  },
-  alluvial: {
-    Kharif: {
-      en: "Alluvial soil of river plains is highly fertile and rich in potash.",
-      bn: "নদী অববাহিকার পলি মাটি পটাশ ও খনিজ সমৃদ্ধ এবং অত্যন্ত উর্বর, যা ধান ও পাটের জন্য সেরা।",
-      hi: "नदियों द्वारा लाई गई जलोढ़ मिट्टी अत्यंत उपजाऊ और पोटाश से भरपूर होती है, जो धान व जूट के लिए सर्वोत्तम है।"
-    },
-    Rabi: {
-      en: "Excellent yield potential for winter cereals and tubers.",
-      bn: "শীতকালীন খাদ্যশস্য যেমন গম, সরিষা এবং আলু চাষের জন্য সর্বোচ্চ ফলন সম্ভাবনা প্রদান করে।",
-      hi: "गेहूं, सरसों और आलू जैसी रबी फसलों के लिए सर्वाधिक उत्पादन क्षमता प्रदान करती है।"
-    },
-    Zaid: {
-      en: "Maintains good tilth for short-duration summer crops.",
-      bn: "স্বল্পমেয়াদী গ্রীষ্মকালীন ডাল শস্য, তিল এবং শাকসবজির জন্য মাটির উত্তম গঠন ও উর্বরতা বজায় রাখে।",
-      hi: "अल्पकालिक ग्रीष्मकालीन दलहन, तिल और सब्जियों के लिए उत्तम मिट्टी संरचना बनाए रखती है।"
-    }
-  }
-};
+// Exported for seedDatabase.js compatibility, backed by advisory_translations.json
+const CROP_REC_DETAILS = advisoryTranslations.crop_recommendation || {};
 
-// Helper to translate text using map or fallback translation file
+// Helper to resolve localized string from Mongoose Map, plain object, or string
 function getLocalizedText(objOrMap, lang = 'en') {
   if (!objOrMap) return '';
   if (typeof objOrMap === 'string') return objOrMap;
@@ -227,6 +241,19 @@ function getLocalizedText(objOrMap, lang = 'en') {
   }
 
   return val || '';
+}
+
+// Prefer localized entry from advisory_translations.json when DB field is missing or unlocalized English
+function pickLocalizedField(dbMap, transObj, lang = 'en') {
+  const fromTrans = transObj && (transObj[lang] || transObj['en']);
+  if (lang !== 'en' && transObj && transObj[lang]) {
+    return transObj[lang];
+  }
+  const fromDb = getLocalizedText(dbMap, lang);
+  if (fromDb && (lang === 'en' || !transObj || fromDb !== transObj.en)) {
+    return fromDb;
+  }
+  return fromTrans || fromDb || '';
 }
 
 function translateCropName(crop, lang = 'en') {
@@ -255,7 +282,7 @@ async function getNode(nodeId) {
   return fallbackNodes.find(n => n.nodeId === nodeId) || null;
 }
 
-// Build response for an Advisory Node by querying MongoDB / Fallback KB
+// Build response for an Advisory Node by querying MongoDB / Fallback KB + regional translations
 async function buildAdvisory(node, sessionState, lang = 'en') {
   const category = sessionState.category || node.category;
   const labels = ADVISORY_LABELS[lang] || ADVISORY_LABELS['en'];
@@ -268,31 +295,22 @@ async function buildAdvisory(node, sessionState, lang = 'en') {
       const rawSoil = (sessionState.soilType || 'loamy').toLowerCase();
       const rawSeason = sessionState.season || 'Kharif';
 
-      // Normalized season key (Kharif, Rabi, Zaid)
       let seasonKey = 'Kharif';
       if (/rabi/i.test(rawSeason)) seasonKey = 'Rabi';
       else if (/zaid/i.test(rawSeason)) seasonKey = 'Zaid';
 
-      // Localized Soil and Season labels
-      const soilInfo = SOIL_NAMES[rawSoil] || { en: rawSoil, bn: rawSoil, hi: rawSoil };
+      const soilInfo = SOIL_NAMES[rawSoil] || { en: rawSoil };
       const soilLabel = soilInfo[lang] || soilInfo['en'];
 
-      const seasonInfo = SEASON_NAMES[seasonKey.toLowerCase()] || { en: seasonKey, bn: seasonKey, hi: seasonKey };
+      const seasonInfo = SEASON_NAMES[seasonKey.toLowerCase()] || { en: seasonKey };
       const seasonLabel = seasonInfo[lang] || seasonInfo['en'];
 
-      // Localized Advisory Title
       advisoryTitle = labels.cropRecTitle(soilLabel, seasonLabel);
 
-      // Get recommended crops and details
       let crops = [];
-      let agronomicDetails = "";
+      const transDetailObj = CROP_REC_DETAILS[rawSoil] && CROP_REC_DETAILS[rawSoil][seasonKey];
+      let agronomicDetails = transDetailObj ? (transDetailObj[lang] || transDetailObj['en']) : "";
 
-      // 1. Check local comprehensive dictionary first for 100% regional accuracy
-      if (CROP_REC_DETAILS[rawSoil] && CROP_REC_DETAILS[rawSoil][seasonKey]) {
-        agronomicDetails = CROP_REC_DETAILS[rawSoil][seasonKey][lang] || CROP_REC_DETAILS[rawSoil][seasonKey]['en'];
-      }
-
-      // 2. Query MongoDB
       let rec = null;
       if (getIsConnected()) {
         rec = await CropRecommendation.findOne({ soilType: rawSoil, season: seasonKey }).lean();
@@ -317,109 +335,96 @@ async function buildAdvisory(node, sessionState, lang = 'en') {
 
     } else if (category === 'disease_pest') {
       const diseaseKey = sessionState.diseaseKey || 'Yellowing_Leaves_Remedy';
+      const trans = (advisoryTranslations.disease_pest || {})[diseaseKey] || {};
 
       let item = null;
       if (getIsConnected()) {
         item = await DiseasePest.findOne({ diseaseKey }).lean();
       }
 
-      if (item) {
-        const title = getLocalizedText(item.title, lang) || diseaseKey.replace(/_/g, ' ');
-        const symptoms = getLocalizedText(item.symptoms, lang);
-        const cause = getLocalizedText(item.cause, lang);
-        const management = getLocalizedText(item.management, lang);
+      let fallbackFound = null;
+      if (!item) {
+        if (fallbackKB.pest_management && fallbackKB.pest_management[diseaseKey]) {
+          fallbackFound = fallbackKB.pest_management[diseaseKey];
+        } else if (fallbackKB.disease_management && fallbackKB.disease_management[diseaseKey]) {
+          fallbackFound = fallbackKB.disease_management[diseaseKey];
+        } else if (diseaseKey === 'Yellowing_Leaves_Remedy' && fallbackKB.fertilizer_advisory) {
+          fallbackFound = fallbackKB.fertilizer_advisory.Yellowing_Leaves_Remedy;
+        }
+      }
+
+      if (item || fallbackFound || Object.keys(trans).length > 0) {
+        const rawTitle = diseaseKey.replace(/_/g, ' ');
+        const title = pickLocalizedField(item && item.title, trans.title, lang) || rawTitle;
+        const symptoms = pickLocalizedField(item && item.symptoms, trans.symptoms, lang)
+          || (fallbackFound && (fallbackFound.symptoms || fallbackFound.symptom)) || 'Reported symptoms';
+        const cause = pickLocalizedField(item && item.cause, trans.cause, lang)
+          || (fallbackFound && fallbackFound.cause) || 'Pathogen / Pest infestation';
+        const management = pickLocalizedField(item && item.management, trans.management, lang)
+          || (fallbackFound && (fallbackFound.management || fallbackFound.solution)) || 'Follow organic/chemical control measures.';
 
         advisoryTitle = labels.diseaseTitle(title);
         advisoryContent = `**${labels.symptoms}:** ${symptoms}\n\n**${labels.cause}:** ${cause}\n\n**${labels.treatmentPlan}:**\n${management}`;
         detailsObj = { title, symptoms, cause, management };
-      } else {
-        let found = null;
-        if (fallbackKB.pest_management && fallbackKB.pest_management[diseaseKey]) {
-          found = fallbackKB.pest_management[diseaseKey];
-        } else if (fallbackKB.disease_management && fallbackKB.disease_management[diseaseKey]) {
-          found = fallbackKB.disease_management[diseaseKey];
-        } else if (diseaseKey === 'Yellowing_Leaves_Remedy' && fallbackKB.fertilizer_advisory) {
-          found = fallbackKB.fertilizer_advisory.Yellowing_Leaves_Remedy;
-        }
-
-        if (found) {
-          const symptoms = found.symptoms || found.symptom || 'Reported symptoms';
-          const cause = found.cause || 'Pathogen / Pest infestation';
-          const management = found.management || found.solution || 'Follow organic/chemical control measures.';
-          const rawTitle = diseaseKey.replace(/_/g, ' ');
-
-          advisoryTitle = labels.diseaseTitle(rawTitle);
-          advisoryContent = `**${labels.symptoms}:** ${symptoms}\n\n**${labels.cause}:** ${cause}\n\n**${labels.treatmentPlan}:**\n${management}`;
-          detailsObj = { title: rawTitle, symptoms, cause, management };
-        }
       }
 
     } else if (category === 'fertilizer') {
       const cropKey = sessionState.cropKey || 'Paddy';
       const cropNameLocalized = translateCropName(cropKey, lang);
+      const trans = (advisoryTranslations.fertilizer_advisory || {})[cropKey] || {};
 
       let item = null;
       if (getIsConnected()) {
         item = await Fertilizer.findOne({ cropKey }).lean();
       }
+      const f = (!item && fallbackKB.fertilizer_advisory) ? fallbackKB.fertilizer_advisory[cropKey] : null;
 
-      if (item) {
-        const npk = item.npkRatio;
-        const timing = getLocalizedText(item.applicationTiming, lang);
-        const organic = getLocalizedText(item.organicAlternative, lang);
+      if (item || f) {
+        const npk = (item && item.npkRatio) || (f && f.NPK_ratio);
+        const timing = pickLocalizedField(item && item.applicationTiming, trans.application_timing, lang) || (f && f.application_timing);
+        const organic = pickLocalizedField(item && item.organicAlternative, trans.organic_alternative, lang) || (f && f.organic_alternative);
 
         advisoryTitle = labels.fertTitle(cropNameLocalized);
         advisoryContent = `**${labels.npkRatio}:** ${npk}\n\n**${labels.appTiming}:** ${timing}\n\n**${labels.organicAlt}:** ${organic}`;
         detailsObj = { npk, timing, organic };
-      } else if (fallbackKB.fertilizer_advisory && fallbackKB.fertilizer_advisory[cropKey]) {
-        const f = fallbackKB.fertilizer_advisory[cropKey];
-        advisoryTitle = labels.fertTitle(cropNameLocalized);
-        advisoryContent = `**${labels.npkRatio}:** ${f.NPK_ratio}\n\n**${labels.appTiming}:** ${f.application_timing}\n\n**${labels.organicAlt}:** ${f.organic_alternative}`;
-        detailsObj = { npk: f.NPK_ratio, timing: f.application_timing, organic: f.organic_alternative };
       }
 
     } else if (category === 'irrigation') {
       const cropKey = sessionState.cropKey || 'Paddy';
       const cropNameLocalized = translateCropName(cropKey, lang);
+      const trans = (advisoryTranslations.irrigation_management || {})[cropKey] || {};
 
       let item = null;
       if (getIsConnected()) {
         item = await Irrigation.findOne({ cropKey }).lean();
       }
+      const i = (!item && fallbackKB.irrigation_management) ? fallbackKB.irrigation_management[cropKey] : null;
 
-      if (item) {
-        const sched = getLocalizedText(item.schedule, lang);
-        const stages = getLocalizedText(item.criticalStages, lang);
-        const advice = getLocalizedText(item.advice, lang);
+      if (item || i) {
+        const sched = pickLocalizedField(item && item.schedule, trans.schedule, lang) || (i && i.schedule);
+        const stages = pickLocalizedField(item && item.criticalStages, trans.critical_stages, lang) || (i && i.critical_stages);
+        const advice = pickLocalizedField(item && item.advice, trans.advice, lang) || (i && i.advice);
 
         advisoryTitle = labels.irrTitle(cropNameLocalized);
         advisoryContent = `**${labels.waterSchedule}:** ${sched}\n\n**${labels.criticalStages}:** ${stages}\n\n**${labels.waterSaving}:** ${advice}`;
         detailsObj = { schedule: sched, criticalStages: stages, advice };
-      } else if (fallbackKB.irrigation_management && fallbackKB.irrigation_management[cropKey]) {
-        const i = fallbackKB.irrigation_management[cropKey];
-        advisoryTitle = labels.irrTitle(cropNameLocalized);
-        advisoryContent = `**${labels.waterSchedule}:** ${i.schedule}\n\n**${labels.criticalStages}:** ${i.critical_stages}\n\n**${labels.waterSaving}:** ${i.advice}`;
-        detailsObj = { schedule: i.schedule, criticalStages: i.critical_stages, advice: i.advice };
       }
 
     } else if (category === 'weather') {
       const weatherKey = sessionState.weatherKey || 'rain_advisory';
+      const trans = (advisoryTranslations.weather_general || {})[weatherKey] || {};
 
       let item = null;
       if (getIsConnected()) {
         item = await WeatherAdvisory.findOne({ weatherKey }).lean();
       }
+      const wAdv = (!item && fallbackKB.weather_general) ? fallbackKB.weather_general[weatherKey] : null;
 
-      if (item) {
-        const rawTitle = getLocalizedText(item.title, lang) || weatherKey.toUpperCase();
-        const adv = getLocalizedText(item.advisory, lang);
+      if (item || wAdv || Object.keys(trans).length > 0) {
+        const fallbackTitle = weatherKey.replace(/_/g, ' ').toUpperCase();
+        const rawTitle = pickLocalizedField(item && item.title, trans.title, lang) || fallbackTitle;
+        const adv = pickLocalizedField(item && item.advisory, trans.advisory, lang) || wAdv;
 
-        advisoryTitle = labels.weatherTitle(rawTitle);
-        advisoryContent = `**${labels.precautionaryMeasures}:**\n${adv}`;
-        detailsObj = { title: rawTitle, advisory: adv };
-      } else if (fallbackKB.weather_general && fallbackKB.weather_general[weatherKey]) {
-        const adv = fallbackKB.weather_general[weatherKey];
-        const rawTitle = weatherKey.replace(/_/g, ' ').toUpperCase();
         advisoryTitle = labels.weatherTitle(rawTitle);
         advisoryContent = `**${labels.precautionaryMeasures}:**\n${adv}`;
         detailsObj = { title: rawTitle, advisory: adv };
@@ -558,6 +563,7 @@ module.exports = {
   translateCropName,
   translateCropList,
   CROP_REC_DETAILS,
+  CROP_TRANSLATIONS,
   SOIL_NAMES,
   SEASON_NAMES
 };
